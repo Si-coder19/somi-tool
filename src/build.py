@@ -3,7 +3,7 @@ import json, pathlib
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE.parent
-VERSION = '1.3'
+VERSION = '1.4'
 TPL = (HERE / 'template.html').read_text(encoding='utf-8')
 
 TIMES = [{"s": "08:00", "e": "08:45"}, {"s": "08:50", "e": "09:35"}, {"s": "09:55", "e": "10:40"},

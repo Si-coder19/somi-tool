@@ -99,6 +99,7 @@ tr.click:active{background:var(--acc2)}
 <script>
 'use strict';
 const CFG = __CONFIG__;
+const VERSION = '__VERSION__';
 const KEY = 'somi_' + CFG.mode;
 const K5 = CFG.mode === 'k5';
 const BEST = K5 ? 1 : 15, WORST = K5 ? 6 : 0;
@@ -355,7 +356,7 @@ const TABS = [['home', 'Heute'], ['lesson', 'Stunde'], ['cols', 'Leistungen'], [
 function render() {
   document.getElementById('tabs').innerHTML = TABS.map(([k, n]) => `<button data-act="tab" data-v="${k}" class="${ui.view === k || (ui.view === 'stud' && k === 'over') || (ui.view === 'col' && k === 'cols') ? 'on' : ''}">${n}</button>`).join('');
   const V = {home: vHome, lesson: vLesson, cols: vCols, col: vCol, over: vOver, stud: vStud, classes: vClasses, plan: vPlan, set: vSet, prof: vProf}[ui.view];
-  document.getElementById('app').innerHTML = V();
+  document.getElementById('app').innerHTML = (newVersion ? `<div class="banner"><span>Neue Version ${esc(newVersion)} verfügbar. Deine Daten bleiben erhalten.</span><button class="sm pri" data-act="updateNow">Jetzt laden</button></div>` : '') + V();
   saveState();
 }
 function classSelect(act) {
@@ -618,7 +619,7 @@ function ttSet(d, p, wk, c) {
 function vSet() {
   const s = st();
   let h = backupBanner();
-  h += `<div class="card"><h2>Daten sichern und laden <span class="mut" style="font-weight:400">· Version __VERSION__</span></h2>
+  h += `<div class="card"><h2>Daten sichern und laden <span class="mut" style="font-weight:400">· Version __VERSION__</span> <button class="sm" data-act="checkUpdate">Auf neue Version prüfen</button></h2>
   <p class="mut">Alle Daten liegen zunächst nur im Browser dieses Geräts. Sichere sie regelmäßig als Datei in deiner Schulcloud. Auf einem anderen Gerät lädst du diese Datei mit „Sicherung laden“.</p>
   <div class="row"><button class="pri" data-act="export">Sicherungsdatei erstellen</button><button data-act="import">Sicherung laden</button>${window.showSaveFilePicker ? '<button data-act="linkFile">Mit Datei verbinden (Auto-Speichern)</button>' : ''}</div>
   <p class="mut">${window.showSaveFilePicker ? 'Auto-Speichern: Du wählst einmal pro Sitzung eine Datei, z. B. im Sync-Ordner der Schulcloud. Danach wird jede Änderung dort gespeichert.' : 'Auf iPad und iPhone öffnet sich beim Sichern das Teilen-Menü. Wähle „In Dateien sichern“ und dort den Ordner deiner Schulcloud.'}</p>
@@ -729,6 +730,20 @@ async function doImport(file) {
   } catch (e) { alert('Laden fehlgeschlagen: ' + e.message); }
 }
 
+
+/* ---------- Neue Version erkennen ---------- */
+let newVersion = null;
+async function checkUpdate(manual) {
+  if (!/^https?:/.test(location.protocol)) { if (manual) alert('Diese Datei ist lokal geöffnet und kann sich nicht selbst aktualisieren.'); return; }
+  try {
+    const r = await fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'});
+    const m = (await r.text()).match(/const VERSION = '([^']+)'/);
+    if (m && m[1] !== VERSION) { newVersion = m[1]; render(); if (manual) updateNow(); }
+    else if (manual) toast('Du hast die neueste Version (' + VERSION + ').');
+  } catch (e) { if (manual) alert('Prüfen nicht möglich, keine Verbindung?'); }
+}
+function updateNow() { location.replace(location.pathname + '?v=' + (newVersion || Date.now())); }
+
 /* ---------- Drucken / CSV ---------- */
 function printTexts(list) {
   const cl = cls(ui.classId);
@@ -815,6 +830,8 @@ document.addEventListener('click', async ev => {
     case 'addPeriod': { const T = st().times, l = T[T.length - 1] || {e: '08:00'}; const s = toMin(l.e) + 5, f = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); T.push({s: f(s), e: f(s + 45)}); save(); render(); break; }
     case 'remPeriod': { const T = st().times; if (T.length > 1) { const p = T.length; T.pop(); S.tt = S.tt.filter(x => x.p !== p); save(); render(); } break; }
     case 'export': doExport(); break;
+    case 'updateNow': updateNow(); break;
+    case 'checkUpdate': checkUpdate(true); break;
     case 'doShare': doShare(); break;
     case 'doDownload': doDownload(); break;
     case 'import': document.getElementById('fileIn').click(); break;
@@ -869,6 +886,8 @@ window.addEventListener('beforeunload', ev => { if (fileHandle) writeHandle(); }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); } catch (e) { alert('Dieser Browser erlaubt kein Speichern. Öffne die Datei in Safari, Chrome oder Edge und nicht in einer Vorschau.'); }
 render();
+checkUpdate(false);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(false); });
 setInterval(() => { if (ui.view === 'home' && !document.getElementById('modal').innerHTML) render(); }, 60000);
 </script>
 </body>

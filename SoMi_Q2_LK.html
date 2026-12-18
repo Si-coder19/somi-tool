@@ -99,6 +99,7 @@ tr.click:active{background:var(--acc2)}
 <script>
 'use strict';
 const CFG = {"mode": "q2", "short": "Q2LK", "title": "Sonstige Mitarbeit · Q2 LK", "printHead": "Rückmeldung zur sonstigen Mitarbeit (Q2 LK)", "areas": [{"id": "bet", "name": "Beteiligung (Kontinuität)", "short": "Bet", "ref": "", "weight": 25}, {"id": "qua", "name": "Qualität der Beiträge und Fachsprache", "short": "Qual", "ref": "", "weight": 35}, {"id": "arb", "name": "Arbeitsphasen und Kooperation", "short": "Arb", "ref": "", "weight": 15}], "maengel": [{"id": "ha", "name": "ohne Hausaufgabe", "short": "HA", "ref": ""}, {"id": "mat", "name": "ohne Material", "short": "Mat", "ref": ""}], "colTypes": [{"id": "kl", "name": "Klausur", "group": "schriftlich"}, {"id": "test", "name": "Test", "group": "test"}, {"id": "exit", "name": "Exit-Ticket", "group": "test"}, {"id": "prot", "name": "Protokoll", "group": "somi"}, {"id": "ref", "name": "Referat / Präsentation", "group": "somi"}, {"id": "hak", "name": "Hausaufgabenkontrolle", "group": "zuverl"}, {"id": "somi", "name": "Sonstige Mitarbeitsnote", "group": "somi"}], "levels": [{"label": "★", "v": 15, "desc": "herausragend, AFB III, trägt den Unterricht"}, {"label": "++", "v": 13, "desc": "sehr gut"}, {"label": "+", "v": 11, "desc": "gut"}, {"label": "o", "v": 8, "desc": "befriedigend"}, {"label": "−", "v": 5, "desc": "ausreichend"}, {"label": "−−", "v": 2, "desc": "mangelhaft"}], "w": {"schriftlich": 50, "zuverl": 10, "test": 10, "somi": 5}, "penalty": 1.5, "thresholds": [[95, 15], [90, 14], [85, 13], [80, 12], [75, 11], [70, 10], [65, 9], [60, 8], [55, 7], [50, 6], [45, 5], [39, 4], [33, 3], [27, 2], [20, 1], [0, 0]], "times": [{"s": "08:00", "e": "08:45"}, {"s": "08:50", "e": "09:35"}, {"s": "09:55", "e": "10:40"}, {"s": "10:45", "e": "11:30"}, {"s": "11:50", "e": "12:35"}, {"s": "12:40", "e": "13:25"}, {"s": "13:35", "e": "14:20"}, {"s": "14:25", "e": "15:10"}], "profile": "\n<h2>Anforderungsprofil sonstige Mitarbeit · Q2 Leistungskurs</h2>\n<p class=\"mut\">Vorschlag auf Grundlage der allgemeinen Notendefinitionen (§ 48 SchulG NRW, APO-GOSt). Bitte mit der Fachschaftsvorgabe abgleichen und bei Bedarf in den Einstellungen (Bewertungsstufen, Gewichte) anpassen.</p>\n<p>Die Stundenbewertung nutzt sechs Stufen: <b>★</b> = 15, <b>++</b> = 13, <b>+</b> = 11, <b>o</b> = 8, <b>−</b> = 5, <b>−−</b> = 2 Punkte. Für 15 Punkte in der sonstigen Mitarbeit muss der Schnitt bei mindestens 14,5 liegen. Das heißt: Fast jede Stundenbewertung in jedem Bereich ist ★, ein einzelnes ++ lässt sich nur durch viele ★ ausgleichen, fehlende Hausaufgaben oder fehlendes Material sind praktisch ausgeschlossen.</p>\n<table class=\"prof\">\n<tr><th>Punkte</th><th>Beteiligung (Kontinuität)</th><th>Qualität der Beiträge und Fachsprache</th><th>Arbeitsphasen und Kooperation</th></tr>\n<tr><td><b>15</b><br>★</td><td>In jeder Stunde mehrfach und unaufgefordert beteiligt, auch in schwierigen und offenen Phasen. Trägt den Unterricht mit.</td><td>Fachlich fehlerfrei und präzise. Bringt regelmäßig eigenständige Beiträge im Anforderungsbereich III: Beweise und Begründungen, Verallgemeinerungen, Bewertung und Vergleich von Lösungswegen, Verknüpfung mit früheren Themen. Fachsprache und Notation durchgehend sicher.</td><td>Löst auch komplexe, neue Aufgaben selbstständig und vollständig. Erklärt anderen fachlich korrekt und strukturiert, ohne vorzusagen.</td></tr>\n<tr><td><b>13–14</b><br>++</td><td>In nahezu jeder Stunde mehrfach beteiligt.</td><td>Fachlich korrekt, sichere Fachsprache. Häufig Beiträge im Anforderungsbereich II, gelegentlich III. Begründet Aussagen von sich aus.</td><td>Arbeitet zielstrebig und selbstständig, kommt zu vollständigen Ergebnissen, unterstützt die Gruppe fachlich.</td></tr>\n<tr><td><b>10–12</b><br>+</td><td>Regelmäßig beteiligt.</td><td>Überwiegend korrekt, meist angemessene Fachsprache. Sicher im Anforderungsbereich I und II, Begründungen auf Nachfrage.</td><td>Arbeitet konzentriert, Ergebnisse weitgehend vollständig.</td></tr>\n<tr><td><b>7–9</b><br>o</td><td>Gelegentlich beteiligt, eher auf Ansprache.</td><td>Beiträge vor allem reproduktiv (Anforderungsbereich I), teilweise ungenau.</td><td>Arbeitet mit, braucht aber häufiger Unterstützung.</td></tr>\n<tr><td><b>4–6</b><br>−</td><td>Selten beteiligt.</td><td>Beiträge lückenhaft oder fehlerhaft, Fachsprache unsicher.</td><td>Ergebnisse häufig unvollständig.</td></tr>\n<tr><td><b>1–3</b><br>−−</td><td>Kaum beteiligt.</td><td>Beiträge überwiegend falsch oder ohne Bezug.</td><td>Kaum verwertbare Ergebnisse.</td></tr>\n</table>\n<h3>Was das rechnerisch bedeutet</h3>\n<p>Ein Beispiel mit 20 erfassten Stunden in „Qualität“: 18 × ★ und 2 × ++ ergeben 14,8, also 15 Punkte. Mit 15 × ★ und 5 × ++ ergibt sich 14,5, das ist die Grenze. Schon 4 × + statt ★ bei sonst ★ ergeben 14,2 und damit 14 Punkte.</p>\n<p>In der Schüleransicht unter „Übersicht“ zeigt der Abschnitt „Was fehlt bis zur Zielnote?“ für jede Person, welcher Bereich für 15, 13 oder 10 Punkte noch nicht reicht.</p>\n", "texts": {"open": "Rückmeldung zur sonstigen Mitarbeit für {name}", "goodHead": "Stärken:", "badHead": "Entwicklungsfelder:", "noGood": "• Dazu liegen noch zu wenige Einträge vor.", "noBad": "• Halten Sie Ihr Niveau.", "noData": "Es liegen noch zu wenige Einträge für eine Rückmeldung vor.", "trendUp": "In den letzten Wochen haben Sie sich deutlich gesteigert.", "trendDown": "In den letzten Wochen hat Ihre Mitarbeit nachgelassen.", "gradeLine": "Bewertung der sonstigen Mitarbeit: {g} Punkte", "reliable": "Hausaufgaben und Material sind bei Ihnen zuverlässig vorhanden.", "tests": {"top": "In Tests und Exit-Tickets zeigen Sie sichere Kenntnisse (im Schnitt {g} Punkte).", "good": "In Tests und Exit-Tickets erreichen Sie gute Ergebnisse (im Schnitt {g} Punkte).", "mid": "In Tests und Exit-Tickets liegen Sie im Schnitt bei {g} Punkten. Arbeiten Sie die Inhalte der Stunden regelmäßig nach.", "low": "In Tests und Exit-Tickets liegen Sie im Schnitt bei {g} Punkten. Hier besteht deutlicher Nacharbeitungsbedarf."}, "maengel": {"ha": "Ihre Hausaufgaben fehlten {n}.", "mat": "Ihr Material fehlte {n}."}, "mangelGeneric": "„{name}“ kam {n} vor.", "mangelTips": {}, "areas": {"bet": {"top": "Sie beteiligen sich kontinuierlich und unaufgefordert in nahezu jeder Stunde, auch in anspruchsvollen Phasen.", "good": "Sie beteiligen sich regelmäßig am Unterrichtsgespräch.", "mid": "Ihre Beteiligung ist unregelmäßig. Für eine Bewertung im oberen Bereich ist eine kontinuierliche Beteiligung in jeder Stunde nötig.", "low": "Sie beteiligen sich selten am Unterricht. Bringen Sie sich in jeder Stunde mit Fragen, Lösungsansätzen oder Ergebnissen ein.", "next": "Für 14 und 15 Punkte sollten Sie sich in jeder Stunde mehrfach einbringen, gerade in offenen und schwierigen Phasen."}, "qua": {"top": "Ihre Beiträge sind fachlich präzise, nutzen die Fachsprache sicher und bringen den Unterricht durch eigene Lösungsansätze, Begründungen und Verallgemeinerungen voran.", "good": "Ihre Beiträge sind überwiegend fachlich korrekt und sprachlich angemessen.", "mid": "Ihre Beiträge bleiben häufig reproduktiv. Begründen Sie Ihre Aussagen und stellen Sie Bezüge zu bekannten Verfahren her.", "low": "Ihre Beiträge enthalten häufig fachliche Fehler oder Unschärfen. Arbeiten Sie die Inhalte der letzten Stunde nach und klären Sie offene Fragen frühzeitig.", "next": "Für 14 und 15 Punkte fehlen noch regelmäßige Beiträge im Anforderungsbereich III: Begründungen und Beweise, Verallgemeinerungen, Bewertung von Lösungswegen."}, "arb": {"top": "In Arbeitsphasen arbeiten Sie zielstrebig und selbstständig, auch an komplexen Aufgaben, und unterstützen andere fachlich.", "good": "In Arbeitsphasen arbeiten Sie konzentriert und kommen zu tragfähigen Ergebnissen.", "mid": "In Arbeitsphasen nutzen Sie die Zeit nicht immer konsequent. Ihre Ergebnisse sind teilweise unvollständig.", "low": "In Arbeitsphasen kommen Sie häufig nicht zu verwertbaren Ergebnissen.", "next": "Nutzen Sie Arbeitsphasen stärker für vertiefende Aufgaben und erklären Sie anderen Ihre Lösungswege."}}}};
+const VERSION = '1.4';
 const KEY = 'somi_' + CFG.mode;
 const K5 = CFG.mode === 'k5';
 const BEST = K5 ? 1 : 15, WORST = K5 ? 6 : 0;
@@ -355,7 +356,7 @@ const TABS = [['home', 'Heute'], ['lesson', 'Stunde'], ['cols', 'Leistungen'], [
 function render() {
   document.getElementById('tabs').innerHTML = TABS.map(([k, n]) => `<button data-act="tab" data-v="${k}" class="${ui.view === k || (ui.view === 'stud' && k === 'over') || (ui.view === 'col' && k === 'cols') ? 'on' : ''}">${n}</button>`).join('');
   const V = {home: vHome, lesson: vLesson, cols: vCols, col: vCol, over: vOver, stud: vStud, classes: vClasses, plan: vPlan, set: vSet, prof: vProf}[ui.view];
-  document.getElementById('app').innerHTML = V();
+  document.getElementById('app').innerHTML = (newVersion ? `<div class="banner"><span>Neue Version ${esc(newVersion)} verfügbar. Deine Daten bleiben erhalten.</span><button class="sm pri" data-act="updateNow">Jetzt laden</button></div>` : '') + V();
   saveState();
 }
 function classSelect(act) {
@@ -618,7 +619,7 @@ function ttSet(d, p, wk, c) {
 function vSet() {
   const s = st();
   let h = backupBanner();
-  h += `<div class="card"><h2>Daten sichern und laden <span class="mut" style="font-weight:400">· Version 1.3</span></h2>
+  h += `<div class="card"><h2>Daten sichern und laden <span class="mut" style="font-weight:400">· Version 1.4</span> <button class="sm" data-act="checkUpdate">Auf neue Version prüfen</button></h2>
   <p class="mut">Alle Daten liegen zunächst nur im Browser dieses Geräts. Sichere sie regelmäßig als Datei in deiner Schulcloud. Auf einem anderen Gerät lädst du diese Datei mit „Sicherung laden“.</p>
   <div class="row"><button class="pri" data-act="export">Sicherungsdatei erstellen</button><button data-act="import">Sicherung laden</button>${window.showSaveFilePicker ? '<button data-act="linkFile">Mit Datei verbinden (Auto-Speichern)</button>' : ''}</div>
   <p class="mut">${window.showSaveFilePicker ? 'Auto-Speichern: Du wählst einmal pro Sitzung eine Datei, z. B. im Sync-Ordner der Schulcloud. Danach wird jede Änderung dort gespeichert.' : 'Auf iPad und iPhone öffnet sich beim Sichern das Teilen-Menü. Wähle „In Dateien sichern“ und dort den Ordner deiner Schulcloud.'}</p>
@@ -729,6 +730,20 @@ async function doImport(file) {
   } catch (e) { alert('Laden fehlgeschlagen: ' + e.message); }
 }
 
+
+/* ---------- Neue Version erkennen ---------- */
+let newVersion = null;
+async function checkUpdate(manual) {
+  if (!/^https?:/.test(location.protocol)) { if (manual) alert('Diese Datei ist lokal geöffnet und kann sich nicht selbst aktualisieren.'); return; }
+  try {
+    const r = await fetch(location.pathname + '?nocache=' + Date.now(), {cache: 'no-store'});
+    const m = (await r.text()).match(/const VERSION = '([^']+)'/);
+    if (m && m[1] !== VERSION) { newVersion = m[1]; render(); if (manual) updateNow(); }
+    else if (manual) toast('Du hast die neueste Version (' + VERSION + ').');
+  } catch (e) { if (manual) alert('Prüfen nicht möglich, keine Verbindung?'); }
+}
+function updateNow() { location.replace(location.pathname + '?v=' + (newVersion || Date.now())); }
+
 /* ---------- Drucken / CSV ---------- */
 function printTexts(list) {
   const cl = cls(ui.classId);
@@ -815,6 +830,8 @@ document.addEventListener('click', async ev => {
     case 'addPeriod': { const T = st().times, l = T[T.length - 1] || {e: '08:00'}; const s = toMin(l.e) + 5, f = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); T.push({s: f(s), e: f(s + 45)}); save(); render(); break; }
     case 'remPeriod': { const T = st().times; if (T.length > 1) { const p = T.length; T.pop(); S.tt = S.tt.filter(x => x.p !== p); save(); render(); } break; }
     case 'export': doExport(); break;
+    case 'updateNow': updateNow(); break;
+    case 'checkUpdate': checkUpdate(true); break;
     case 'doShare': doShare(); break;
     case 'doDownload': doDownload(); break;
     case 'import': document.getElementById('fileIn').click(); break;
@@ -869,6 +886,8 @@ window.addEventListener('beforeunload', ev => { if (fileHandle) writeHandle(); }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); } catch (e) { alert('Dieser Browser erlaubt kein Speichern. Öffne die Datei in Safari, Chrome oder Edge und nicht in einer Vorschau.'); }
 render();
+checkUpdate(false);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(false); });
 setInterval(() => { if (ui.view === 'home' && !document.getElementById('modal').innerHTML) render(); }, 60000);
 </script>
 </body>
