@@ -3,6 +3,7 @@ import json, pathlib
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE.parent
+VERSION = '1.3'
 TPL = (HERE / 'template.html').read_text(encoding='utf-8')
 
 TIMES = [{"s": "08:00", "e": "08:45"}, {"s": "08:50", "e": "09:35"}, {"s": "09:55", "e": "10:40"},
@@ -222,6 +223,6 @@ Q2 = {
 
 for cfg, name in [(K5, 'SoMi_Klasse5.html'), (Q2, 'SoMi_Q2_LK.html')]:
     html = (TPL.replace('__CONFIG__', json.dumps(cfg, ensure_ascii=False))
-               .replace('__TITLE__', cfg['title']).replace('__SHORT__', cfg['short']))
+               .replace('__VERSION__', VERSION).replace('__TITLE__', cfg['title']).replace('__SHORT__', cfg['short']))
     (OUT / name).write_text(html, encoding='utf-8')
     print('geschrieben:', OUT / name)

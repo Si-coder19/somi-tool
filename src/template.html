@@ -95,7 +95,7 @@ tr.click:active{background:var(--acc2)}
 <main id="app"></main>
 <div id="modal"></div>
 <div id="print"></div>
-<input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+<input type="file" id="fileIn" accept=".json,application/json,text/plain" style="display:none">
 <script>
 'use strict';
 const CFG = __CONFIG__;
@@ -618,7 +618,7 @@ function ttSet(d, p, wk, c) {
 function vSet() {
   const s = st();
   let h = backupBanner();
-  h += `<div class="card"><h2>Daten sichern und laden</h2>
+  h += `<div class="card"><h2>Daten sichern und laden <span class="mut" style="font-weight:400">· Version __VERSION__</span></h2>
   <p class="mut">Alle Daten liegen zunächst nur im Browser dieses Geräts. Sichere sie regelmäßig als Datei in deiner Schulcloud. Auf einem anderen Gerät lädst du diese Datei mit „Sicherung laden“.</p>
   <div class="row"><button class="pri" data-act="export">Sicherungsdatei erstellen</button><button data-act="import">Sicherung laden</button>${window.showSaveFilePicker ? '<button data-act="linkFile">Mit Datei verbinden (Auto-Speichern)</button>' : ''}</div>
   <p class="mut">${window.showSaveFilePicker ? 'Auto-Speichern: Du wählst einmal pro Sitzung eine Datei, z. B. im Sync-Ordner der Schulcloud. Danach wird jede Änderung dort gespeichert.' : 'Auf iPad und iPhone öffnet sich beim Sichern das Teilen-Menü. Wähle „In Dateien sichern“ und dort den Ordner deiner Schulcloud.'}</p>
