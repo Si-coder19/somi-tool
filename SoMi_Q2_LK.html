@@ -154,7 +154,7 @@ function saveState() {
   else if (S.lastExport) el.textContent = 'Letzte Sicherung: ' + new Date(S.lastExport).toLocaleDateString('de-DE');
   else el.textContent = 'Noch keine Sicherungsdatei';
 }
-const ui = {view: 'home', classId: null, date: today(), sid: null, quick: null, colId: null, homeDate: today(), target: BEST};
+const ui = {ttWeek: null, view: 'home', classId: null, date: today(), sid: null, quick: null, colId: null, homeDate: today(), target: BEST};
 
 /* ---------- Hilfen ---------- */
 const st = () => S.settings;
@@ -339,7 +339,7 @@ function abWeek(d) {
 }
 function lessonsOn(d) {
   const wd = dt(d).getDay(), wk = abWeek(d);
-  const L = S.tt.filter(t => t.day === wd && (t.wk === 'all' || !wk || t.wk === wk) && cls(t.c)).sort((a, b) => a.p - b.p);
+  const L = S.tt.filter(t => t.day === wd && (t.wk === 'all' || t.wk === (wk || 'A')) && cls(t.c)).sort((a, b) => a.p - b.p);
   const out = [];
   for (const t of L) {
     const last = out[out.length - 1];
@@ -575,17 +575,23 @@ function vClasses() {
   return h;
 }
 
+function planWeek() { if (!st().ab.on) return 'all'; if (ui.ttWeek !== 'A' && ui.ttWeek !== 'B') ui.ttWeek = abWeek(today()) || 'A'; return ui.ttWeek; }
+function cellTT(d, p, w) { return S.tt.filter(x => x.day === d && x.p === p && cls(x.c) && (w === 'all' ? (x.wk === 'all' || x.wk === 'A') : (x.wk === 'all' || x.wk === w))); }
 function vPlan() {
-  const T = st().times;
+  const T = st().times, ab = st().ab.on, w = planWeek(), cur = abWeek(today());
   let h = `<div class="card"><h2>Stundenplan</h2><p class="mut">Tippe auf ein Feld und wähle die Lerngruppe. Doppelstunden: beide Felder belegen. Die Zeiten links kannst du ändern.</p>
-  <div class="row" style="margin-bottom:10px"><label><input type="checkbox" data-act="abOn" ${st().ab.on ? 'checked' : ''}> A/B-Wochen</label>${st().ab.on ? `<span class="mut">Diese Woche ist ${abWeek(today()) || '?'}-Woche.</span><button class="sm" data-act="abSet" data-v="A">Diese Woche ist A</button><button class="sm" data-act="abSet" data-v="B">Diese Woche ist B</button>` : ''}</div>
-  <div class="tw"><table class="tt"><tr><th>Std.</th>${[1, 2, 3, 4, 5].map(d => `<th>${WDL[d]}</th>`).join('')}</tr>`;
+  <div class="row" style="margin-bottom:10px"><label><input type="checkbox" data-act="abOn" ${ab ? 'checked' : ''}> Getrennte Pläne für A-Woche und B-Woche</label></div>`;
+  if (ab) {
+    h += `<div class="quick"><button class="q-one ${w === 'A' ? 'on' : ''}" data-act="ttWeek" data-v="A">A-Woche${cur === 'A' ? ' (diese Woche)' : ''}</button><button class="q-one ${w === 'B' ? 'on' : ''}" data-act="ttWeek" data-v="B">B-Woche${cur === 'B' ? ' (diese Woche)' : ''}</button></div>
+    <div class="row" style="margin-bottom:10px"><span class="mut">Diese Woche ist ${cur}-Woche. Stimmt nicht?</span><button class="sm" data-act="abSet" data-v="${cur === 'A' ? 'B' : 'A'}">Diese Woche ist ${cur === 'A' ? 'B' : 'A'}-Woche</button><span class="sp"></span><button class="sm" data-act="ttCopy" data-v="${w}">${w}-Woche in ${w === 'A' ? 'B' : 'A'}-Woche kopieren</button></div>`;
+  }
+  h += `<h3>${ab ? 'Plan der ' + w + '-Woche' : 'Plan (jede Woche gleich)'}</h3><div class="tw"><table class="tt"><tr><th>Std.</th>${[1, 2, 3, 4, 5].map(d => `<th>${WDL[d]}</th>`).join('')}</tr>`;
   T.forEach((t, i) => {
     const p = i + 1;
     h += `<tr><td class="pc"><b>${p}.</b><br><input type="time" value="${t.s}" data-act="time" data-i="${i}" data-f="s" style="min-height:30px;padding:2px;width:88px"><br><input type="time" value="${t.e}" data-act="time" data-i="${i}" data-f="e" style="min-height:30px;padding:2px;width:88px"></td>`;
     for (const d of [1, 2, 3, 4, 5]) {
-      const E = S.tt.filter(x => x.day === d && x.p === p && cls(x.c));
-      h += `<td class="cell" data-act="ttCell" data-d="${d}" data-p="${p}">${E.map(x => `<div class="cn">${esc(cls(x.c).name)}${x.wk !== 'all' ? ' <span class="mut">(' + x.wk + ')</span>' : ''}</div>`).join('')}</td>`;
+      const E = cellTT(d, p, w);
+      h += `<td class="cell" data-act="ttCell" data-d="${d}" data-p="${p}">${E.map(x => `<div class="cn">${esc(cls(x.c).name)}</div>`).join('')}</td>`;
     }
     h += '</tr>';
   });
@@ -593,16 +599,22 @@ function vPlan() {
   return h;
 }
 function ttModal(d, p) {
-  const ab = st().ab.on;
-  const cur = wk => (S.tt.find(x => x.day === d && x.p === p && x.wk === wk) || {}).c || '';
-  const sel = wk => `<select id="tt_${wk}"><option value="">– frei –</option>${S.classes.map(c => `<option value="${c.id}" ${cur(wk) === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>`;
-  const h = `<div class="ov" data-act="ovCloseOnly"><div class="sheet" data-stop="1"><div class="hd"><h2>${WDL[d]}, ${p}. Stunde</h2><button class="sm" data-act="closeOnly">Abbrechen</button></div>
+  const ab = st().ab.on, w = planWeek(), o = w === 'A' ? 'B' : 'A';
+  const now = (cellTT(d, p, w)[0] || {}).c || '';
+  const other = ab ? (cellTT(d, p, o)[0] || {}).c || '' : '';
+  const h = `<div class="ov" data-act="ovCloseOnly"><div class="sheet" data-stop="1"><div class="hd"><h2>${WDL[d]}, ${p}. Stunde${ab ? ' · ' + w + '-Woche' : ''}</h2><button class="sm" data-act="closeOnly">Abbrechen</button></div>
   ${S.classes.length ? '' : '<p class="mut">Lege zuerst unter „Klassen“ eine Lerngruppe an.</p>'}
-  <div class="kv" style="align-items:center"><label>Jede Woche</label>${sel('all')}${ab ? `<label>nur A-Woche</label>${sel('A')}<label>nur B-Woche</label>${sel('B')}` : ''}</div>
+  <select id="tt_sel" style="width:100%"><option value="">– frei –</option>${S.classes.map(c => `<option value="${c.id}" ${now === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+  ${ab ? `<p><label><input type="checkbox" id="tt_both"> auch in der ${o}-Woche so eintragen</label></p>` : ''}
   <div class="row" style="margin-top:12px"><button class="pri" data-act="ttSave" data-d="${d}" data-p="${p}">Übernehmen</button></div></div></div>`;
   document.getElementById('modal').innerHTML = h;
 }
-
+function ttSet(d, p, wk, c) {
+  // "all"-Einträge dieser Zelle in A und B aufteilen, damit eine Woche allein geändert werden kann
+  S.tt.filter(x => x.day === d && x.p === p && x.wk === 'all').forEach(x => { x.wk = 'A'; S.tt.push({day: d, p, c: x.c, wk: 'B'}); });
+  S.tt = S.tt.filter(x => !(x.day === d && x.p === p && x.wk === wk));
+  if (c) S.tt.push({day: d, p, c, wk});
+}
 function vSet() {
   const s = st();
   let h = backupBanner();
@@ -773,12 +785,18 @@ document.addEventListener('click', async ev => {
     case 'delStud': { const c = cls(el.dataset.c), s = c.students.find(x => x.id === el.dataset.s); if (confirm(s.name + ' und alle Einträge löschen?')) { c.students = c.students.filter(x => x !== s); S.entries = S.entries.filter(e => !(e.c === c.id && e.s === s.id)); save(); render(); } break; }
     case 'ttCell': ttModal(+el.dataset.d, +el.dataset.p); break;
     case 'ttSave': {
-      const d = +el.dataset.d, p = +el.dataset.p;
-      S.tt = S.tt.filter(x => !(x.day === d && x.p === p));
-      for (const wk of ['all', 'A', 'B']) { const s = document.getElementById('tt_' + wk); if (s && s.value) S.tt.push({day: d, p, c: s.value, wk}); }
+      const d = +el.dataset.d, p = +el.dataset.p, c = document.getElementById('tt_sel').value;
+      if (!st().ab.on) { S.tt = S.tt.filter(x => !(x.day === d && x.p === p && (x.wk === 'all' || x.wk === 'A'))); if (c) S.tt.push({day: d, p, c, wk: 'all'}); }
+      else { const w = planWeek(); ttSet(d, p, w, c); const both = document.getElementById('tt_both'); if (both && both.checked) ttSet(d, p, w === 'A' ? 'B' : 'A', c); }
       save(); document.getElementById('modal').innerHTML = ''; render(); break;
     }
-    case 'abOn': st().ab.on = el.checked; if (el.checked && !st().ab.ref) st().ab.ref = today(); save(); render(); break;
+    case 'abOn':
+      st().ab.on = el.checked;
+      if (el.checked) { if (!st().ab.ref) st().ab.ref = today(); S.tt.filter(x => x.wk === 'all').forEach(x => { x.wk = 'A'; S.tt.push({day: x.day, p: x.p, c: x.c, wk: 'B'}); }); ui.ttWeek = null; }
+      else toast('Es gilt jetzt der Plan der A-Woche. Der B-Plan bleibt gespeichert.');
+      save(); render(); break;
+    case 'ttWeek': ui.ttWeek = v; render(); break;
+    case 'ttCopy': { const o = v === 'A' ? 'B' : 'A'; if (!confirm(`Den Plan der ${o}-Woche durch den Plan der ${v}-Woche ersetzen?`)) break; S.tt.filter(x => x.wk === 'all').forEach(x => { x.wk = 'A'; S.tt.push({day: x.day, p: x.p, c: x.c, wk: 'B'}); }); S.tt = S.tt.filter(x => x.wk !== o); S.tt.filter(x => x.wk === v).forEach(x => S.tt.push({day: x.day, p: x.p, c: x.c, wk: o})); save(); render(); break; }
     case 'abSet': { const t = dt(today()); if (v === 'B') t.setDate(t.getDate() - 7); st().ab.ref = iso(t); save(); render(); break; }
     case 'addPeriod': { const T = st().times, l = T[T.length - 1] || {e: '08:00'}; const s = toMin(l.e) + 5, f = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); T.push({s: f(s), e: f(s + 45)}); save(); render(); break; }
     case 'remPeriod': { const T = st().times; if (T.length > 1) { const p = T.length; T.pop(); S.tt = S.tt.filter(x => x.p !== p); save(); render(); } break; }
