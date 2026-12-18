@@ -675,20 +675,34 @@ function askPw(confirmIt) {
   if (confirmIt && prompt('Passwort wiederholen:') !== p) { alert('Die Passwörter stimmen nicht überein.'); return null; }
   return p;
 }
+let exportFile = null;
 async function doExport() {
+  // Schritt 1: Datei vorbereiten (Passwort, Verschlüsselung). Safari erlaubt das Teilen-Menü nur direkt nach einem Tipp,
+  // deshalb wird geteilt erst über einen eigenen Knopf im nächsten Schritt.
   try {
     let pw = null; if (st().encrypt) { pw = askPw(true); if (!pw) return; }
     const txt = await payload(pw);
     const name = `SoMi_${CFG.short}_${today()}.json`;
-    const file = new File([txt], name, {type: 'application/json'});
-    if (navigator.canShare && navigator.canShare({files: [file]}) && /iPad|iPhone|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) {
-      await navigator.share({files: [file], title: name});
-    } else {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click();
-      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    }
-    S.lastExport = Date.now(); save(); render(); toast('Sicherung erstellt: ' + name);
-  } catch (e) { if (e.name !== 'AbortError') alert('Sichern fehlgeschlagen: ' + e.message); }
+    exportFile = new File([txt], name, {type: 'application/json'});
+    const canShare = !!(navigator.canShare && navigator.canShare({files: [exportFile]}));
+    document.getElementById('modal').innerHTML = `<div class="ov" data-act="ovCloseOnly"><div class="sheet" data-stop="1"><div class="hd"><h2>Sicherung ist bereit</h2><button class="sm" data-act="closeOnly">Abbrechen</button></div>
+      <p>${esc(name)}${pw ? ' · verschlüsselt' : ''}</p>
+      ${canShare ? '<p class="mut">Tippe auf „Teilen“, dann „In Dateien sichern“ und wähle Nextcloud und deinen Ordner.</p>' : ''}
+      <div class="row">${canShare ? '<button class="pri" data-act="doShare">Teilen / in Nextcloud sichern</button>' : ''}<button class="${canShare ? '' : 'pri'}" data-act="doDownload">Herunterladen</button></div></div></div>`;
+  } catch (e) { alert('Sicherung konnte nicht erstellt werden: ' + e.message); }
+}
+function exportDone() { S.lastExport = Date.now(); save(); document.getElementById('modal').innerHTML = ''; render(); toast('Sicherung erstellt: ' + exportFile.name); }
+function doShare() {
+  // muss synchron im Tipp-Ereignis aufgerufen werden
+  navigator.share({files: [exportFile], title: exportFile.name}).then(exportDone).catch(e => {
+    if (e.name === 'AbortError') return;
+    alert('Teilen nicht möglich (' + e.message + '). Nutze „Herunterladen“: Die Datei landet in der Dateien-App unter „Downloads“, von dort verschiebst du sie nach Nextcloud.');
+  });
+}
+function doDownload() {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(exportFile); a.download = exportFile.name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  exportDone();
 }
 async function linkFile() {
   try {
@@ -801,6 +815,8 @@ document.addEventListener('click', async ev => {
     case 'addPeriod': { const T = st().times, l = T[T.length - 1] || {e: '08:00'}; const s = toMin(l.e) + 5, f = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); T.push({s: f(s), e: f(s + 45)}); save(); render(); break; }
     case 'remPeriod': { const T = st().times; if (T.length > 1) { const p = T.length; T.pop(); S.tt = S.tt.filter(x => x.p !== p); save(); render(); } break; }
     case 'export': doExport(); break;
+    case 'doShare': doShare(); break;
+    case 'doDownload': doDownload(); break;
     case 'import': document.getElementById('fileIn').click(); break;
     case 'linkFile': linkFile(); break;
     case 'encrypt': st().encrypt = el.checked; save(); break;
