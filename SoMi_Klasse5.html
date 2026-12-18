@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kl5">
+<title>Sonstige Mitarbeit · Klasse 5</title>
+<style>
+:root{--bg:#f4f3ef;--card:#fff;--ink:#1d1f21;--mut:#6b6f73;--line:#dcdad3;--acc:#1f6f78;--acc2:#e3f0f1;--bad:#b3412e;--bad2:#f8e5e1;--good:#2e7d4f;--good2:#e2f2e8;--warn:#9a6a00;--warn2:#fbf0d4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.danger{color:var(--bad);border-color:#e4b9b0}
+button.sm{min-height:34px;padding:4px 10px;font-size:14px}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;min-height:40px}
+textarea{width:100%;min-height:90px;resize:vertical}
+header.top{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;padding:10px 16px calc(10px) 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;font-weight:600}
+header.top .sp{flex:1}
+header.top .st{font-size:13px;opacity:.9}
+nav.tabs{position:sticky;top:0;display:flex;gap:4px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:6px 8px;z-index:4}
+nav.tabs button{border:none;background:none;border-radius:8px;white-space:nowrap;color:var(--mut);font-weight:500}
+nav.tabs button.on{background:var(--acc2);color:var(--acc)}
+main{padding:14px 16px 80px;max-width:1300px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 10px}
+.card h3{font-size:15px;margin:14px 0 6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 10px 8px;min-height:92px;text-align:left;display:flex;flex-direction:column;gap:6px;user-select:none;-webkit-user-select:none}
+.tile .nm{font-weight:600;font-size:16px;line-height:1.2}
+.tile.abs{opacity:.45;background:#eee}
+.tile.has{border-color:var(--acc)}
+.tile.flash{animation:fl .35s}
+@keyframes fl{0%{background:var(--acc2)}100%{background:#fff}}
+.bd{display:flex;flex-wrap:wrap;gap:4px}
+.b{font-size:12px;padding:2px 6px;border-radius:6px;background:var(--acc2);color:var(--acc);font-weight:600}
+.b.m{background:var(--bad2);color:var(--bad)}
+.b.n{background:var(--warn2);color:var(--warn)}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.quick button.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.quick button.on.q-abs{background:#555;border-color:#555}
+.quick button.on.q-one{background:var(--acc);border-color:var(--acc)}
+.lesson{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:14px 16px;margin-bottom:8px;font-size:17px}
+.lesson.now{border:2px solid var(--acc);background:var(--acc2)}
+.lesson small{color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;font-size:15px;vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600;position:sticky;top:0;background:#fff}
+tr.click{cursor:pointer}
+tr.click:active{background:var(--acc2)}
+.tw{overflow-x:auto}
+.g{font-weight:700;white-space:nowrap}
+.dec{color:var(--mut);font-size:12px;font-weight:400}
+.up{color:var(--good);font-weight:700}.down{color:var(--bad);font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 18px 24px}
+@media(min-width:800px){.ov{align-items:center}.sheet{border-radius:18px}}
+.sheet .hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sheet .hd h2{flex:1;margin:0;font-size:20px}
+.ar{display:grid;grid-template-columns:190px 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #eee}
+.ar .lab{font-size:15px}
+.ar .lab small{display:block;color:var(--mut);font-size:12px}
+.lv{display:flex;gap:6px;flex-wrap:wrap}
+.lv button{min-width:52px;font-weight:700}
+.lv button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.mg{display:flex;gap:8px;flex-wrap:wrap}
+.mg button.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.tog.on{background:#555;color:#fff;border-color:#555}
+@media(max-width:600px){.ar{grid-template-columns:1fr}}
+.banner{background:var(--warn2);border:1px solid #ecd58f;color:#5c4300;border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tt td,.tt th{text-align:center;border:1px solid var(--line)}
+.tt td.cell{cursor:pointer;height:54px;min-width:110px}
+.tt td.cell:active{background:var(--acc2)}
+.tt .pc{font-size:13px;color:var(--mut)}
+.tt .cn{font-weight:600}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.inp-sm{width:80px}
+.prof td{vertical-align:top;font-size:14px}
+.spark{display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:50;font-size:15px}
+#print{display:none}
+@media print{body>*:not(#print){display:none!important}#print{display:block}#print .pg{page-break-after:always;padding:10mm 0;font-size:12pt}#print h2{font-size:15pt}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Sonstige Mitarbeit · Klasse 5</h1><span class="sp"></span><span class="st" id="saveState"></span></header>
+<nav class="tabs" id="tabs"></nav>
+<main id="app"></main>
+<div id="modal"></div>
+<div id="print"></div>
+<input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+<script>
+'use strict';
+const CFG = {"mode": "k5", "short": "Kl5", "title": "Sonstige Mitarbeit · Klasse 5", "printHead": "Rückmeldung zur sonstigen Mitarbeit", "areas": [{"id": "bet", "name": "Mündliche Beteiligung", "short": "Bet", "ref": "1", "weight": 20}, {"id": "qua", "name": "Qualität der Beiträge", "short": "Qual", "ref": "2", "weight": 20}, {"id": "arb", "name": "Arbeitsphasen", "short": "Arb", "ref": "3", "weight": 12}, {"id": "grp", "name": "Partner- und Gruppenarbeit", "short": "PA/GA", "ref": "4", "weight": 8}, {"id": "soz", "name": "Sozialverhalten", "short": "Soz", "ref": "5", "weight": 10}], "maengel": [{"id": "lz", "name": "ohne Lernzeitaufgabe", "short": "LZ", "ref": "6.2"}, {"id": "mat", "name": "ohne Material", "short": "Mat", "ref": "6.1"}, {"id": "ush", "name": "ohne Unterschrift", "short": "Unt", "ref": "6"}, {"id": "ber", "name": "ohne Berichtigung", "short": "Ber", "ref": "6.3"}, {"id": "heft", "name": "Heft/Hefter unvollständig", "short": "Heft", "ref": "6.3, 6.4"}], "colTypes": [{"id": "ka", "name": "Klassenarbeit", "group": "schriftlich"}, {"id": "test", "name": "Test", "group": "test"}, {"id": "exit", "name": "Exit-Ticket", "group": "test"}, {"id": "heft", "name": "Heftführung", "group": "zuverl"}, {"id": "hak", "name": "Lernzeitaufgaben-Kontrolle", "group": "zuverl"}, {"id": "ber", "name": "Berichtigung", "group": "zuverl"}, {"id": "somi", "name": "Sonstige Mitarbeitsnote", "group": "somi"}, {"id": "vortrag", "name": "Vortrag / Präsentation", "group": "somi"}], "levels": [{"label": "++", "v": 1, "desc": "fast immer, sehr gut"}, {"label": "+", "v": 2, "desc": "oft, gut"}, {"label": "o", "v": 3, "desc": "manchmal, befriedigend"}, {"label": "−", "v": 4, "desc": "selten, ausreichend"}, {"label": "−−", "v": 5, "desc": "kaum, mangelhaft"}], "w": {"schriftlich": 50, "zuverl": 15, "test": 10, "somi": 5}, "penalty": 0.5, "thresholds": [[87, 1], [73, 2], [59, 3], [45, 4], [18, 5], [0, 6]], "times": [{"s": "08:00", "e": "08:45"}, {"s": "08:50", "e": "09:35"}, {"s": "09:55", "e": "10:40"}, {"s": "10:45", "e": "11:30"}, {"s": "11:50", "e": "12:35"}, {"s": "12:40", "e": "13:25"}, {"s": "13:35", "e": "14:20"}, {"s": "14:25", "e": "15:10"}], "profile": null, "texts": {"open": "{name}, das ist meine Rückmeldung zu deiner sonstigen Mitarbeit in Mathe. Die Nummern in Klammern findest du auf deinem Selbsteinschätzungsbogen.", "goodHead": "Das läuft bei dir schon gut:", "badHead": "Hier kannst du noch besser werden:", "noGood": "• Hier habe ich noch zu wenig eingetragen, um etwas Sicheres zu sagen.", "noBad": "• Mach weiter so wie bisher.", "noData": "Ich habe für dich noch zu wenige Einträge, um eine Rückmeldung zu schreiben.", "trendUp": "In den letzten Wochen hast du dich deutlich gesteigert. Bleib dran!", "trendDown": "In den letzten Wochen ist deine Mitarbeit schwächer geworden. Sprich mich an, wenn dir etwas schwerfällt.", "gradeLine": "Note für die sonstige Mitarbeit: {g}", "reliable": "Du hast dein Material und deine Lernzeitaufgaben zuverlässig dabei (6.1, 6.2).", "tests": {"top": "In den Tests und Exit-Tickets zeigst du, dass du den Stoff sicher kannst (im Schnitt {g}).", "good": "In den Tests und Exit-Tickets kommst du gut zurecht (im Schnitt {g}).", "mid": "In den Tests und Exit-Tickets liegst du im Schnitt bei {g}. Rechne die Aufgaben aus dem Unterricht zu Hause noch einmal ohne Hilfe.", "low": "In den Tests und Exit-Tickets liegst du im Schnitt bei {g}. Übe regelmäßig und frag nach, wenn du etwas nicht verstehst."}, "maengel": {"lz": "Deine Lernzeitaufgaben fehlten {n} (6.2).", "mat": "Dein Material fehlte {n} (6.1).", "ush": "Eine Unterschrift fehlte {n} (6).", "ber": "Deine Berichtigung fehlte {n} (6.3).", "heft": "Dein Heft oder Schnellhefter war {n} unvollständig (6.3, 6.4)."}, "mangelGeneric": "„{name}“ kam {n} vor ({ref}).", "mangelTips": {"lz": "Schreib die Aufgaben sofort in dein Hausaufgabenheft und erledige sie am selben Tag.", "mat": "Pack deine Tasche am Abend nach dem Stundenplan.", "ush": "Gib Blätter, die unterschrieben werden müssen, noch am selben Tag deinen Eltern.", "ber": "Mach die Berichtigung an dem Tag, an dem du die Arbeit zurückbekommst.", "heft": "Heft jedes Arbeitsblatt noch in der Stunde ab."}, "areas": {"bet": {"top": "Du meldest dich in fast jeder Stunde mehrmals und bringst eigene Ideen ein (1.1, 1.2).", "good": "Du beteiligst dich oft am Unterricht und denkst mit (1.1, 1.3).", "mid": "Du meldest dich nur manchmal. Nimm dir vor, dich in jeder Stunde mindestens zweimal zu melden. Auch eine Vermutung oder eine Frage bringt die Klasse weiter (1.1, 1.2).", "low": "Du meldest dich selten. Nimm dir für jede Stunde vor, dich mindestens einmal zu melden. Auch eine Frage ist ein guter Beitrag (1.1, 1.3).", "next": "Bring noch öfter eigene Ideen ein, zum Beispiel einen anderen Rechenweg (1.2)."}, "qua": {"top": "Deine Antworten sind richtig und gut überlegt, auch bei schwierigeren Fragen. Du erklärst so, dass die anderen dich verstehen (2.1 bis 2.3).", "good": "Deine Antworten sind meistens richtig und gut überlegt (2.1).", "mid": "Deine Antworten sind noch nicht immer richtig. Überlege kurz, bevor du dich meldest, und benutze die Fachbegriffe aus dem Regelheft (2.1, 2.4).", "low": "Viele deiner Antworten sind noch ungenau oder falsch. Schau dir vor der Stunde die Regeln der letzten Stunde an und frag nach, wenn du etwas nicht verstanden hast (2.1).", "next": "Trau dich auch an schwierigere Fragen und erkläre deinen Rechenweg in ganzen Sätzen mit Fachbegriffen (2.2, 2.4)."}, "arb": {"top": "In Arbeitsphasen fängst du sofort an, arbeitest selbstständig und machst danach mit Zusatzaufgaben weiter oder hilfst anderen (3.1, 3.2, 3.4).", "good": "In Arbeitsphasen arbeitest du meistens zügig und selbstständig (3.1, 3.2).", "mid": "In Arbeitsphasen brauchst du oft lange, bis du anfängst. Lies die Aufgabe und schreib sofort Datum und Aufgabennummer auf (3.1, 3.3).", "low": "In Arbeitsphasen schaffst du die Aufgaben oft nicht. Fang sofort an und hol dir Hilfe, wenn du nach zwei Minuten nicht weiterkommst (3.1, 3.3).", "next": "Wenn du fertig bist, nimm dir eine Zusatzaufgabe oder hilf einem Mitschüler (3.4)."}, "grp": {"top": "In Partner- und Gruppenarbeit bringst du deine Ideen ein und unterstützt die anderen (4.1, 4.2).", "good": "In Partner- und Gruppenarbeit arbeitest du gut mit (4.1, 4.3).", "mid": "In Partner- und Gruppenarbeit hältst du dich oft zurück. Bring deine Idee ein, auch wenn du dir nicht ganz sicher bist (4.1).", "low": "In Partner- und Gruppenarbeit trägst du noch wenig zum Ergebnis bei. Übernimm eine feste Aufgabe in der Gruppe, zum Beispiel das Aufschreiben (4.3).", "next": "Unterstütze in der Gruppe auch die anderen, wenn sie nicht weiterkommen (4.2)."}, "soz": {"top": "Du bist freundlich und hilfsbereit und kannst mit allen zusammenarbeiten (5.1, 5.2).", "good": "Du gehst meistens freundlich mit anderen um und hältst dich an die Gesprächsregeln (5.1, 5.4).", "mid": "Manchmal lenkst du andere ab oder rufst herein. Melde dich und warte, bis du drangenommen wirst (5.3, 5.4).", "low": "Du lenkst andere häufig ab. Achte darauf, dass alle in Ruhe arbeiten können (5.3).", "next": "Arbeite auch mit Mitschüler:innen zusammen, mit denen du sonst wenig zu tun hast (5.2)."}}}};
+const KEY = 'somi_' + CFG.mode;
+const K5 = CFG.mode === 'k5';
+const BEST = K5 ? 1 : 15, WORST = K5 ? 6 : 0;
+const LO = Math.min(BEST, WORST), HI = Math.max(BEST, WORST);
+const clampG = x => Math.min(HI, Math.max(LO, x));
+const worsen = (x, p) => clampG(K5 ? x + p : x - p);
+const clone = o => JSON.parse(JSON.stringify(o));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const today = () => iso(new Date());
+const dt = s => new Date(s + 'T12:00:00');
+const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const fmtD = s => { const d = dt(s); return WD[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + String(d.getFullYear()).slice(2); };
+const GROUPS = {schriftlich: K5 ? 'Klassenarbeit (schriftlich)' : 'Klausur (schriftlich)', test: 'Tests / Exit-Tickets (SoMi)', zuverl: 'Zuverlässigkeit (SoMi)', somi: 'Sonstige Noten (SoMi)'};
+
+/* ---------- Zustand ---------- */
+function defaults() {
+  return {
+    v: 1,
+    settings: {
+      areas: clone(CFG.areas), maengel: clone(CFG.maengel), colTypes: clone(CFG.colTypes),
+      levels: clone(CFG.levels), w: clone(CFG.w), penalty: CFG.penalty, thresholds: clone(CFG.thresholds),
+      periodStart: '', periodEnd: '', ab: {on: false, ref: ''}, times: clone(CFG.times), encrypt: false, showGradeInText: false
+    },
+    classes: [], tt: [], entries: [], cols: [], texts: {}, finals: {}, lastExport: null, changed: null
+  };
+}
+function migrate(o) {
+  const d = defaults();
+  o.settings = Object.assign(d.settings, o.settings || {});
+  for (const k of ['classes', 'tt', 'entries', 'cols']) o[k] = o[k] || [];
+  o.texts = o.texts || {}; o.finals = o.finals || {};
+  return o;
+}
+function load() {
+  try { const r = localStorage.getItem(KEY); if (r) return migrate(JSON.parse(r)); } catch (e) { console.error(e); }
+  return defaults();
+}
+let S = load();
+let fileHandle = null, filePw = null, fileTimer = null;
+function save() {
+  S.changed = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Speichern im Browser fehlgeschlagen: ' + e.message); }
+  if (fileHandle) { clearTimeout(fileTimer); fileTimer = setTimeout(writeHandle, 1500); }
+  saveState();
+}
+function saveState() {
+  const el = document.getElementById('saveState');
+  if (fileHandle) el.textContent = 'Auto-Speichern in Datei aktiv';
+  else if (S.lastExport) el.textContent = 'Letzte Sicherung: ' + new Date(S.lastExport).toLocaleDateString('de-DE');
+  else el.textContent = 'Noch keine Sicherungsdatei';
+}
+const ui = {view: 'home', classId: null, date: today(), sid: null, quick: null, colId: null, homeDate: today(), target: BEST};
+
+/* ---------- Hilfen ---------- */
+const st = () => S.settings;
+const cls = id => S.classes.find(c => c.id === id);
+const inP = d => (!st().periodStart || d >= st().periodStart) && (!st().periodEnd || d <= st().periodEnd);
+const lvlOf = v => st().levels.find(l => l.v === v);
+const colType = k => st().colTypes.find(t => t.id === k.type) || {name: k.type, group: 'somi'};
+function getE(c, s, d, k) { return S.entries.find(e => e.c === c && e.s === s && e.d === d && e.k === k); }
+function setE(c, s, d, k, v) {
+  const i = S.entries.findIndex(e => e.c === c && e.s === s && e.d === d && e.k === k);
+  if (v == null || v === '') { if (i >= 0) S.entries.splice(i, 1); }
+  else if (i >= 0) S.entries[i].v = v;
+  else S.entries.push({c, s, d, k, v});
+  save();
+}
+function toggleE(c, s, d, k) { setE(c, s, d, k, getE(c, s, d, k) ? null : 1); }
+function firstName(n) { n = n.trim(); if (n.includes(',')) return n.split(',')[1].trim().split(/\s+/)[0]; return n.split(/\s+/)[0]; }
+function times(n) { return n === 1 ? 'einmal' : n === 2 ? 'zweimal' : n === 3 ? 'dreimal' : n + '-mal'; }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+
+/* ---------- Noten ---------- */
+function parseGrade(raw) {
+  if (raw == null) return null;
+  let s = String(raw).trim().replace(',', '.').replace('−', '-');
+  if (s === '') return null;
+  if (K5) {
+    let m = s.match(/^([1-6])\s*([+-]?)$/);
+    if (m) { let g = +m[1] + (m[2] === '+' ? -1 / 3 : m[2] === '-' ? 1 / 3 : 0); return clampG(g); }
+    m = s.match(/^([1-5])\s*-\s*([2-6])$/);
+    if (m) return (+m[1] + +m[2]) / 2;
+    const x = parseFloat(s); return isNaN(x) || x < 1 || x > 6 ? null : x;
+  }
+  const x = parseFloat(s); return isNaN(x) || x < 0 || x > 15 ? null : x;
+}
+function pctToGrade(p) {
+  const T = st().thresholds.slice().sort((a, b) => b[0] - a[0]);
+  p = Math.max(0, Math.min(100, p));
+  for (let i = 0; i < T.length; i++) {
+    if (p >= T[i][0]) {
+      const upper = i === 0 ? 100 : T[i - 1][0];
+      const f = upper > T[i][0] ? (p - T[i][0]) / (upper - T[i][0]) : 0;
+      return clampG(K5 ? T[i][1] + 0.5 - f : T[i][1] - 0.5 + f);
+    }
+  }
+  return WORST;
+}
+function colGrade(k, sid) {
+  const raw = (k.vals || {})[sid];
+  if (raw == null || raw === '') return null;
+  if (k.fmt === 'raw') { const x = parseFloat(String(raw).replace(',', '.')); if (isNaN(x) || !k.max) return null; return pctToGrade(x / k.max * 100); }
+  return parseGrade(raw);
+}
+function label(x) {
+  if (x == null || isNaN(x)) return '–';
+  if (K5) {
+    const n = Math.min(6, Math.max(1, Math.round(x * 3) / 3));
+    const b = Math.round(n), d = n - b;
+    if (b === 1 && d < 0) return '1';
+    return b + (d < -0.1 ? '+' : d > 0.1 ? '−' : '');
+  }
+  return String(Math.round(clampG(x)));
+}
+const dec = x => x == null ? '' : x.toFixed(K5 ? 2 : 1).replace('.', ',');
+const gHtml = x => x == null ? '<span class="mut">–</span>' : `<span class="g">${label(x)}</span> <span class="dec">${dec(x)}</span>`;
+function wmean(parts) { let s = 0, w = 0; for (const [v, wt] of parts) { if (v != null && wt > 0) { s += v * wt; w += wt; } } return w ? s / w : null; }
+function suggest(x, trend) {
+  if (x == null) return null;
+  const f = Math.floor(x), fr = x - f;
+  if (K5) {
+    let g = fr < 0.4 ? f : fr > 0.6 ? f + 1 : trend > 0 ? f : trend < 0 ? f + 1 : Math.round(x);
+    return Math.min(6, Math.max(1, g));
+  }
+  let g = fr < 0.3 ? f : fr > 0.7 ? f + 1 : trend > 0 ? f + 1 : trend < 0 ? f : Math.round(x);
+  return Math.min(15, Math.max(0, g));
+}
+function band(x) { // top / good / mid / low
+  if (K5) return x <= 1.5 ? 'top' : x <= 2.5 ? 'good' : x <= 3.5 ? 'mid' : 'low';
+  return x >= 13 ? 'top' : x >= 10 ? 'good' : x >= 7 ? 'mid' : 'low';
+}
+
+function calc(c, s) {
+  const E = S.entries.filter(e => e.c === c && e.s === s && inP(e.d));
+  const absent = new Set(E.filter(e => e.k === 'abs').map(e => e.d));
+  const areas = {};
+  for (const a of st().areas) {
+    const v = E.filter(e => e.k === 'a:' + a.id && !absent.has(e.d)).sort((x, y) => x.d < y.d ? -1 : 1);
+    areas[a.id] = {n: v.length, avg: v.length ? mean(v.map(e => e.v)) : null, vals: v};
+  }
+  const maengel = {}; let mt = 0; const mdates = {};
+  for (const m of st().maengel) { const v = E.filter(e => e.k === 'm:' + m.id); maengel[m.id] = v.length; mdates[m.id] = v.map(e => e.d).sort(); mt += v.length; }
+  const lessonDates = new Set(S.entries.filter(e => e.c === c && inP(e.d)).map(e => e.d));
+  const lessons = [...lessonDates].filter(d => !absent.has(d)).length;
+  const colVals = g => S.cols.filter(k => k.c === c && inP(k.d) && colType(k).group === g)
+    .map(k => ({d: k.d, v: colGrade(k, s), col: k})).filter(x => x.v != null);
+  const zc = colVals('zuverl'), tc = colVals('test'), oc = colVals('somi'), sc = colVals('schriftlich');
+  const mscore = lessons > 0 ? worsen(BEST, mt * st().penalty) : null;
+  const zuverl = mean([mscore, zc.length ? mean(zc.map(x => x.v)) : null].filter(x => x != null));
+  const test = tc.length ? mean(tc.map(x => x.v)) : null;
+  const other = oc.length ? mean(oc.map(x => x.v)) : null;
+  const schrift = sc.length ? mean(sc.map(x => x.v)) : null;
+  const W = st().w;
+  const parts = st().areas.map(a => [areas[a.id].avg, +a.weight]);
+  parts.push([zuverl, +W.zuverl], [test, +W.test], [other, +W.somi]);
+  const somi = wmean(parts);
+  const ws = (+W.schriftlich) / 100;
+  const total = somi != null && schrift != null ? schrift * ws + somi * (1 - ws) : (somi != null ? somi : schrift);
+  // Verlauf: Tageswerte aus Bewertungen + Test-/Sonstige Noten
+  const byDate = {};
+  for (const a of st().areas) for (const e of areas[a.id].vals) (byDate[e.d] = byDate[e.d] || []).push(e.v);
+  for (const x of tc.concat(oc)) (byDate[x.d] = byDate[x.d] || []).push(x.v);
+  const series = Object.keys(byDate).sort().map(d => ({d, v: mean(byDate[d])}));
+  let trend = 0, slope = null;
+  if (series.length >= 4) {
+    const t0 = dt(series[0].d).getTime();
+    const X = series.map(p => (dt(p.d).getTime() - t0) / 864e5), Y = series.map(p => p.v);
+    const span = X[X.length - 1];
+    if (span >= 14) {
+      const mx = mean(X), my = mean(Y);
+      let nu = 0, de = 0; for (let i = 0; i < X.length; i++) { nu += (X[i] - mx) * (Y[i] - my); de += (X[i] - mx) ** 2; }
+      slope = de ? nu / de * 30 : 0; // pro 30 Tage
+      const imp = K5 ? -slope : slope;
+      const th = K5 ? 0.25 : 0.75;
+      trend = imp > th ? 1 : imp < -th ? -1 : 0;
+    }
+  }
+  const key = c + '|' + s;
+  return {areas, maengel, mdates, mt, lessons, zuverl, mscore, test, other, schrift, somi, total, series, trend, slope,
+    sugSomi: suggest(somi, trend), sug: suggest(total, trend), final: S.finals[key], tc, oc, sc, zc, absent: absent.size};
+}
+const trendHtml = t => t > 0 ? '<span class="up">↗ steigend</span>' : t < 0 ? '<span class="down">↘ fallend</span>' : '<span class="mut">→ gleich</span>';
+
+/* ---------- Rückmeldetext ---------- */
+function genText(c, s) {
+  const cl = cls(c), stu = cl.students.find(x => x.id === s), r = calc(c, s), T = CFG.texts;
+  const nm = firstName(stu.name);
+  const good = [], bad = [];
+  const rated = st().areas.filter(a => r.areas[a.id].n >= 2).map(a => ({a, avg: r.areas[a.id].avg, b: band(r.areas[a.id].avg)}));
+  rated.sort((x, y) => K5 ? x.avg - y.avg : y.avg - x.avg);
+  const tpl = (a, b) => (T.areas[a.id] && T.areas[a.id][b]) || genericArea(a, b);
+  for (const x of rated) if (x.b === 'top' || x.b === 'good') good.push(tpl(x.a, x.b));
+  // Priorität: 1 = sehr schwacher Bereich, 2 = mehrfach fehlende Sachen / schwache Tests, 3 = mittlerer Bereich, 4 = einmal Fehlendes
+  for (const x of rated.slice().reverse()) if (x.b === 'mid' || x.b === 'low') bad.push({p: x.b === 'low' ? 1 : 3, t: tpl(x.a, x.b)});
+  const ms = st().maengel.filter(m => r.maengel[m.id] > 0).sort((a, b) => r.maengel[b.id] - r.maengel[a.id]);
+  for (const m of ms) {
+    const t = (T.maengel[m.id] || T.mangelGeneric).replace('{n}', times(r.maengel[m.id])).replace('{name}', m.name).replace('{ref}', m.ref || '6');
+    bad.push({p: r.maengel[m.id] >= 2 ? 2 : 4, t: t + (r.maengel[m.id] >= 2 && T.mangelTips[m.id] ? ' ' + T.mangelTips[m.id] : '')});
+  }
+  if (r.mt === 0 && r.lessons >= 5 && st().maengel.length) good.push(T.reliable);
+  if (r.test != null && (r.tc.length >= 2)) {
+    const b = band(r.test), t = T.tests[b].replace('{g}', label(r.test));
+    if (b === 'top' || b === 'good') good.push(t); else bad.push({p: 2, t});
+  }
+  if (!bad.length && rated.length) {
+    const worst = rated[rated.length - 1];
+    if (worst.b !== 'top' && T.areas[worst.a.id] && T.areas[worst.a.id].next) bad.push({p: 5, t: T.areas[worst.a.id].next});
+  }
+  bad.sort((x, y) => x.p - y.p);
+  const badT = bad.slice(0, 5).map(x => x.t);
+  let out = T.open.replace('{name}', nm) + '\n';
+  if (!rated.length && !r.mt && r.test == null) return out + T.noData;
+  out += '\n' + T.goodHead + '\n' + (good.length ? good.map(x => '• ' + x).join('\n') : T.noGood) + '\n';
+  out += '\n' + T.badHead + '\n' + (badT.length ? badT.map(x => '• ' + x).join('\n') : T.noBad) + '\n';
+  if (r.trend > 0) out += '\n' + T.trendUp + '\n'; else if (r.trend < 0) out += '\n' + T.trendDown + '\n';
+  if (st().showGradeInText) {
+    const g = r.final != null && r.final !== '' ? r.final : (r.sugSomi != null ? r.sugSomi : null);
+    if (g != null) out += '\n' + T.gradeLine.replace('{g}', g) + '\n';
+  }
+  return out.trim();
+}
+function genericArea(a, b) {
+  const p = K5 ? {top: 'Im Bereich „' + a.name + '“ zeigst du sehr gute Leistungen.', good: 'Im Bereich „' + a.name + '“ arbeitest du gut.', mid: 'Im Bereich „' + a.name + '“ kannst du dich noch steigern.', low: 'Im Bereich „' + a.name + '“ musst du dich deutlich verbessern.'}
+    : {top: 'Im Bereich „' + a.name + '“ zeigen Sie sehr gute Leistungen.', good: 'Im Bereich „' + a.name + '“ zeigen Sie gute Leistungen.', mid: 'Im Bereich „' + a.name + '“ besteht noch Entwicklungspotenzial.', low: 'Im Bereich „' + a.name + '“ müssen Sie sich deutlich verbessern.'};
+  return p[b] + (a.ref ? ' (' + a.ref + ')' : '');
+}
+
+/* ---------- Stundenplan ---------- */
+function abWeek(d) {
+  const ab = st().ab; if (!ab.on || !ab.ref) return null;
+  const mon = x => { const t = dt(x); const wd = (t.getDay() + 6) % 7; t.setDate(t.getDate() - wd); return t; };
+  const w = Math.round((mon(d) - mon(ab.ref)) / (7 * 864e5));
+  return ((w % 2) + 2) % 2 === 0 ? 'A' : 'B';
+}
+function lessonsOn(d) {
+  const wd = dt(d).getDay(), wk = abWeek(d);
+  const L = S.tt.filter(t => t.day === wd && (t.wk === 'all' || !wk || t.wk === wk) && cls(t.c)).sort((a, b) => a.p - b.p);
+  const out = [];
+  for (const t of L) {
+    const last = out[out.length - 1];
+    if (last && last.c === t.c && last.to === t.p - 1) last.to = t.p; else out.push({c: t.c, from: t.p, to: t.p});
+  }
+  return out;
+}
+function nowMin() { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
+const toMin = s => { const [h, m] = (s || '0:0').split(':').map(Number); return h * 60 + m; };
+
+/* ---------- Ansichten ---------- */
+const TABS = [['home', 'Heute'], ['lesson', 'Stunde'], ['cols', 'Leistungen'], ['over', 'Übersicht'], ['classes', 'Klassen'], ['plan', 'Stundenplan'], ['set', 'Einstellungen']].concat(CFG.profile ? [['prof', 'Anforderungen']] : []);
+function render() {
+  document.getElementById('tabs').innerHTML = TABS.map(([k, n]) => `<button data-act="tab" data-v="${k}" class="${ui.view === k || (ui.view === 'stud' && k === 'over') || (ui.view === 'col' && k === 'cols') ? 'on' : ''}">${n}</button>`).join('');
+  const V = {home: vHome, lesson: vLesson, cols: vCols, col: vCol, over: vOver, stud: vStud, classes: vClasses, plan: vPlan, set: vSet, prof: vProf}[ui.view];
+  document.getElementById('app').innerHTML = V();
+  saveState();
+}
+function classSelect(act) {
+  if (!S.classes.length) return '<p class="mut">Noch keine Lerngruppe angelegt. Lege unter „Klassen“ eine an.</p>';
+  if (!cls(ui.classId)) ui.classId = S.classes[0].id;
+  return `<select data-act="${act || 'pickClass'}">${S.classes.map(c => `<option value="${c.id}" ${c.id === ui.classId ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>`;
+}
+function backupBanner() {
+  if (!S.entries.length && !S.cols.length) return '';
+  if (fileHandle) return '';
+  const days = S.lastExport ? (Date.now() - S.lastExport) / 864e5 : null;
+  if (days != null && days < 7 && (!S.changed || S.changed - S.lastExport < 864e5 * 3)) return '';
+  return `<div class="banner"><span>${days == null ? 'Du hast noch keine Sicherungsdatei erstellt.' : 'Letzte Sicherung vor ' + Math.floor(days) + ' Tagen.'} Die Daten liegen nur in diesem Browser.</span><button class="sm pri" data-act="export">Jetzt sichern</button></div>`;
+}
+
+function vHome() {
+  const d = ui.homeDate, L = lessonsOn(d), wk = abWeek(d), isToday = d === today(), nm = nowMin();
+  let h = backupBanner();
+  const iOS = /iPad|iPhone/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (iOS && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches)
+    h += '<div class="banner"><span>iPad: Damit Safari die Daten nicht nach einigen Wochen ohne Nutzung löscht, tippe auf „Teilen“ und dann „Zum Home-Bildschirm“. Öffne das Tool danach immer über dieses Symbol.</span></div>';
+  h += `<div class="card"><div class="row"><button class="sm" data-act="homeDay" data-v="-1">‹</button><input type="date" value="${d}" data-act="homeDate"><button class="sm" data-act="homeDay" data-v="1">›</button>${!isToday ? '<button class="sm" data-act="homeToday">Heute</button>' : ''}<span class="mut">${WDL[dt(d).getDay()]}${wk ? ' · ' + wk + '-Woche' : ''}</span></div></div>`;
+  h += '<div class="card"><h2>Stunden laut Stundenplan</h2>';
+  if (!S.tt.length) h += '<p class="mut">Noch kein Stundenplan hinterlegt. Trage ihn unter „Stundenplan“ ein, dann erscheinen hier deine Stunden und ein Tipp öffnet die Klasse mit dem richtigen Datum.</p>';
+  else if (!L.length) h += '<p class="mut">An diesem Tag hast du laut Plan keinen Unterricht in diesen Lerngruppen.</p>';
+  for (const l of L) {
+    const t1 = st().times[l.from - 1] || {}, t2 = st().times[l.to - 1] || {};
+    const now = isToday && nm >= toMin(t1.s) - 5 && nm <= toMin(t2.e);
+    const n = S.entries.filter(e => e.c === l.c && e.d === d).length;
+    h += `<button class="lesson ${now ? 'now' : ''}" data-act="openLesson" data-c="${l.c}" data-d="${d}"><span><b>${esc(cls(l.c).name)}</b> <small>${l.from === l.to ? l.from + '. Std.' : l.from + '.–' + l.to + '. Std.'} · ${t1.s || ''}–${t2.e || ''}${now ? ' · läuft gerade' : ''}</small></span><small>${n ? n + ' Einträge' : 'öffnen ›'}</small></button>`;
+  }
+  h += '</div>';
+  if (S.classes.length) h += `<div class="card"><h2>Andere Lerngruppe öffnen</h2><div class="row">${S.classes.map(c => `<button data-act="openLesson" data-c="${c.id}" data-d="${d}">${esc(c.name)}</button>`).join('')}</div></div>`;
+  return h;
+}
+
+function vLesson() {
+  let h = `<div class="card"><div class="row">${classSelect()}<button class="sm" data-act="day" data-v="-1">‹</button><input type="date" value="${ui.date}" data-act="date"><button class="sm" data-act="day" data-v="1">›</button><span class="mut">${fmtD(ui.date)}</span></div>`;
+  const cl = cls(ui.classId); if (!cl) return h + '</div>';
+  if (!cl.students.length) return h + '<p class="mut">Diese Lerngruppe hat noch keine Schüler:innen. Trage sie unter „Klassen“ ein.</p></div>';
+  const q = ui.quick;
+  h += `<div class="quick"><span class="mut" style="align-self:center">Antippen bedeutet:</span><button class="q-one ${!q ? 'on' : ''}" data-act="quick" data-v="">Schüler öffnen</button>`;
+  h += st().maengel.map(m => `<button class="${q === 'm:' + m.id ? 'on' : ''}" data-act="quick" data-v="m:${m.id}">${esc(m.name)}</button>`).join('');
+  h += `<button class="q-abs ${q === 'abs' ? 'on' : ''}" data-act="quick" data-v="abs">abwesend</button></div>`;
+  if (q) h += `<p class="mut">Schnellmodus „${esc(q === 'abs' ? 'abwesend' : st().maengel.find(m => 'm:' + m.id === q).name)}“: Jedes Antippen setzt oder entfernt den Eintrag für ${fmtD(ui.date)}.</p>`;
+  h += '<div class="grid">' + cl.students.map(s => tile(cl, s)).join('') + '</div></div>';
+  return h;
+}
+function tile(cl, s) {
+  const E = S.entries.filter(e => e.c === cl.id && e.s === s.id && e.d === ui.date);
+  const abs = E.some(e => e.k === 'abs');
+  const bd = [];
+  for (const a of st().areas) { const e = E.find(x => x.k === 'a:' + a.id); if (e) bd.push(`<span class="b">${esc(a.short)} ${esc((lvlOf(e.v) || {}).label || e.v)}</span>`); }
+  for (const m of st().maengel) if (E.some(x => x.k === 'm:' + m.id)) bd.push(`<span class="b m">${esc(m.short)}</span>`);
+  if (E.some(x => x.k === 'note')) bd.push('<span class="b n">Notiz</span>');
+  if (abs) bd.push('<span class="b" style="background:#ddd;color:#333">fehlt</span>');
+  return `<div class="tile ${abs ? 'abs' : ''} ${E.length && !abs ? 'has' : ''}" data-act="tile" data-s="${s.id}" id="t_${s.id}"><span class="nm">${esc(s.name)}</span><div class="bd">${bd.join('')}</div></div>`;
+}
+function openSheet(sid) {
+  ui.sid = sid; renderSheet();
+}
+function renderSheet() {
+  const cl = cls(ui.classId), s = cl.students.find(x => x.id === ui.sid);
+  if (!s) return closeModal();
+  const d = ui.date, g = k => getE(cl.id, s.id, d, k);
+  const abs = !!g('abs');
+  let h = `<div class="ov" data-act="ovClose"><div class="sheet" data-stop="1"><div class="hd"><button class="sm" data-act="sNav" data-v="-1">‹</button><h2>${esc(s.name)}</h2><button class="sm" data-act="sNav" data-v="1">›</button><button class="sm pri" data-act="close">Fertig</button></div>`;
+  h += `<div class="mut" style="margin-bottom:8px">${esc(cl.name)} · ${fmtD(d)} · Alles ist freiwillig. Antippen setzt, erneutes Antippen löscht.</div>`;
+  h += `<div class="row" style="margin-bottom:10px"><button class="tog ${abs ? 'on' : ''}" data-act="sTog" data-k="abs">abwesend</button></div>`;
+  h += '<h3 style="margin:6px 0">Fehlt heute</h3><div class="mg">' + st().maengel.map(m => `<button class="${g('m:' + m.id) ? 'on' : ''}" data-act="sTog" data-k="m:${m.id}">${esc(m.name)}</button>`).join('') + '</div>';
+  h += '<h3 style="margin:14px 0 4px">Rückmeldung zur Stunde</h3>';
+  for (const a of st().areas) {
+    const e = g('a:' + a.id);
+    h += `<div class="ar"><div class="lab">${esc(a.name)}${a.ref ? `<small>Bogen ${esc(a.ref)}</small>` : ''}</div><div class="lv">${st().levels.map(l => `<button class="${e && e.v === l.v ? 'on' : ''}" title="${esc(l.desc || '')}" data-act="sLvl" data-k="a:${a.id}" data-v="${l.v}">${esc(l.label)}</button>`).join('')}</div></div>`;
+  }
+  const n = g('note');
+  h += `<h3 style="margin:14px 0 4px">Notiz (optional)</h3><textarea data-act="sNote" placeholder="z. B. gute Idee zum Rechenweg">${esc(n ? n.v : '')}</textarea>`;
+  h += '<p class="mut">' + st().levels.map(l => `<b>${esc(l.label)}</b> ${esc(l.desc || '')}`).join(' · ') + '</p>';
+  h += '</div></div>';
+  document.getElementById('modal').innerHTML = h;
+}
+function closeModal() { document.getElementById('modal').innerHTML = ''; ui.sid = null; render(); }
+
+function vCols() {
+  let h = `<div class="card"><div class="row">${classSelect()}<span class="sp"></span><button class="pri" data-act="newCol">+ Neue Leistung / neuer Bereich</button></div></div>`;
+  const cl = cls(ui.classId); if (!cl) return h;
+  const L = S.cols.filter(k => k.c === cl.id).sort((a, b) => a.d < b.d ? 1 : -1);
+  h += '<div class="card"><h2>Erfasste Leistungen</h2>';
+  if (!L.length) h += '<p class="mut">Noch nichts erfasst. Über „Neue Leistung“ legst du z. B. einen Test, ein Exit-Ticket, eine Heftkontrolle, eine Klassenarbeit oder eine einzelne Mitarbeitsnote an. Das heutige Datum wird automatisch eingetragen.</p>';
+  else {
+    h += '<div class="tw"><table><tr><th>Datum</th><th>Art</th><th>Titel</th><th>Zählt zu</th><th>Erfasst</th><th>Schnitt</th></tr>';
+    for (const k of L) {
+      const vals = cl.students.map(s => colGrade(k, s.id)).filter(x => x != null);
+      h += `<tr class="click" data-act="openCol" data-v="${k.id}"><td>${fmtD(k.d)}</td><td>${esc(colType(k).name)}</td><td>${esc(k.title)}</td><td class="mut">${esc(GROUPS[colType(k).group])}</td><td>${vals.length}/${cl.students.length}</td><td>${gHtml(mean(vals))}</td></tr>`;
+    }
+    h += '</table></div>';
+  }
+  return h + '</div>';
+}
+function newColModal() {
+  const cl = cls(ui.classId); if (!cl) return;
+  const types = st().colTypes;
+  let h = `<div class="ov" data-act="ovCloseOnly"><div class="sheet" data-stop="1"><div class="hd"><h2>Neue Leistung für ${esc(cl.name)}</h2><button class="sm" data-act="closeOnly">Abbrechen</button></div>
+  <div class="kv" style="align-items:center">
+  <label>Art</label><select id="nc_type">${types.map(t => `<option value="${t.id}">${esc(t.name)} · ${esc(GROUPS[t.group])}</option>`).join('')}</select>
+  <label>Titel</label><input id="nc_title" placeholder="optional, z. B. Brüche 1">
+  <label>Datum</label><input type="date" id="nc_date" value="${ui.date || today()}">
+  <label>Eingabe</label><select id="nc_fmt"><option value="direct">${K5 ? 'Note direkt (z. B. 2, 2-, 3+)' : 'Punkte direkt (0–15)'}</option><option value="raw">Erreichte Punkte von Maximalpunkten</option></select>
+  <label>Maximalpunkte</label><input id="nc_max" type="number" inputmode="decimal" placeholder="nur bei Punkten, z. B. 6">
+  </div><p class="mut">Weitere Arten legst du unter „Einstellungen → Leistungsarten“ an.</p><div class="row"><button class="pri" data-act="createCol">Anlegen und Werte eintragen</button></div></div></div>`;
+  document.getElementById('modal').innerHTML = h;
+}
+function vCol() {
+  const k = S.cols.find(x => x.id === ui.colId); if (!k) { ui.view = 'cols'; return vCols(); }
+  const cl = cls(k.c);
+  let h = `<div class="card"><div class="row"><button class="sm" data-act="tab" data-v="cols">‹ Zurück</button><h2 style="margin:0;flex:1">${esc(colType(k).name)}${k.title ? ': ' + esc(k.title) : ''} · ${esc(cl.name)}</h2><button class="sm danger" data-act="delCol">Löschen</button></div>
+  <div class="row" style="margin-top:10px"><label>Datum <input type="date" value="${k.d}" data-act="colField" data-f="d"></label><label>Titel <input value="${esc(k.title)}" data-act="colField" data-f="title"></label>
+  <label>Art <select data-act="colField" data-f="type">${st().colTypes.map(t => `<option value="${t.id}" ${t.id === k.type ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
+  <label>Eingabe <select data-act="colField" data-f="fmt"><option value="direct" ${k.fmt === 'direct' ? 'selected' : ''}>${K5 ? 'Note' : 'Punkte 0–15'}</option><option value="raw" ${k.fmt === 'raw' ? 'selected' : ''}>Punkte von Max.</option></select></label>
+  ${k.fmt === 'raw' ? `<label>Max. <input class="inp-sm" type="number" inputmode="decimal" value="${k.max || ''}" data-act="colField" data-f="max"></label>` : ''}</div>
+  <p class="mut">Zählt zu: ${esc(GROUPS[colType(k).group])}. Leeres Feld = nicht bewertet (z. B. gefehlt).</p></div>`;
+  h += `<div class="card"><table><tr><th>Name</th><th>${k.fmt === 'raw' ? 'Punkte' : K5 ? 'Note' : 'Punkte'}</th><th>ergibt</th></tr>`;
+  for (const s of cl.students) {
+    const v = (k.vals || {})[s.id];
+    h += `<tr><td>${esc(s.name)}</td><td><input class="inp-sm" inputmode="decimal" value="${esc(v == null ? '' : v)}" data-act="colVal" data-s="${s.id}" enterkeyhint="next"></td><td id="cv_${s.id}">${gHtml(colGrade(k, s.id))}</td></tr>`;
+  }
+  return h + '</table></div>';
+}
+
+function vOver() {
+  let h = `<div class="card"><div class="row">${classSelect()}<span class="mut">Zeitraum: ${st().periodStart ? fmtD(st().periodStart) : 'Anfang'} bis ${st().periodEnd ? fmtD(st().periodEnd) : 'heute'}</span><span class="sp"></span><button class="sm" data-act="csv">CSV-Export</button><button class="sm" data-act="printAll">Alle Rückmeldungen drucken</button></div></div>`;
+  const cl = cls(ui.classId); if (!cl) return h;
+  h += '<div class="card tw"><table><tr><th>Name</th>' + st().areas.map(a => `<th title="${esc(a.name)}">${esc(a.short)}</th>`).join('') + `<th>Fehlt</th><th>Zuverl.</th><th>Tests</th><th>SoMi</th><th>${K5 ? 'KA' : 'Klausur'}</th><th>Gesamt</th><th>Tendenz</th><th>Vorschlag</th></tr>`;
+  for (const s of cl.students) {
+    const r = calc(cl.id, s.id);
+    h += `<tr class="click" data-act="openStud" data-v="${s.id}"><td><b>${esc(s.name)}</b></td>` + st().areas.map(a => `<td>${gHtml(r.areas[a.id].avg)}</td>`).join('') +
+      `<td>${r.mt || ''}</td><td>${gHtml(r.zuverl)}</td><td>${gHtml(r.test)}</td><td>${gHtml(r.somi)}</td><td>${gHtml(r.schrift)}</td><td>${gHtml(r.total)}</td><td>${trendHtml(r.trend)}</td><td class="g">${r.final != null && r.final !== '' ? esc(r.final) + ' <span class="dec">fest</span>' : r.sug != null ? r.sug : '–'}</td></tr>`;
+  }
+  h += '</table></div><p class="mut">Tippe auf eine Zeile für Details, Verlauf und Rückmeldetext. Kürzel: ' + st().areas.map(a => esc(a.short) + ' = ' + esc(a.name)).join(', ') + '.</p>';
+  return h;
+}
+
+function spark(series) {
+  if (series.length < 2) return '';
+  const W = 520, H = 90, P = 8;
+  const t0 = dt(series[0].d).getTime(), t1 = dt(series[series.length - 1].d).getTime() || t0 + 1;
+  const x = d => P + (W - 2 * P) * ((dt(d).getTime() - t0) / Math.max(1, t1 - t0));
+  const y = v => K5 ? P + (H - 2 * P) * ((v - 1) / 5) : P + (H - 2 * P) * (1 - v / 15);
+  const pts = series.map(p => `${x(p.d).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
+  const grid = (K5 ? [1, 2, 3, 4, 5, 6] : [0, 5, 10, 15]).map(v => `<line x1="${P}" x2="${W - P}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="0" y="${y(v) + 4}" font-size="10" fill="#999">${v}</text>`).join('');
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">${grid}<polyline fill="none" stroke="#1f6f78" stroke-width="2" points="${pts}"/>${series.map(p => `<circle cx="${x(p.d)}" cy="${y(p.v)}" r="3" fill="#1f6f78"/>`).join('')}</svg>`;
+}
+function vStud() {
+  const cl = cls(ui.classId), s = cl && cl.students.find(x => x.id === ui.sid);
+  if (!s) { ui.view = 'over'; return vOver(); }
+  const r = calc(cl.id, s.id), key = cl.id + '|' + s.id;
+  const idx = cl.students.indexOf(s);
+  let h = `<div class="card"><div class="row"><button class="sm" data-act="tab" data-v="over">‹ Übersicht</button><button class="sm" data-act="studNav" data-v="-1" ${idx === 0 ? 'disabled' : ''}>‹</button><h2 style="margin:0">${esc(s.name)}</h2><button class="sm" data-act="studNav" data-v="1" ${idx === cl.students.length - 1 ? 'disabled' : ''}>›</button><span class="mut">${esc(cl.name)} · ${r.lessons} erfasste Stunden${r.absent ? ' · ' + r.absent + '× abwesend' : ''}</span></div></div>`;
+  h += '<div class="card"><h2>Berechnung</h2><div class="tw"><table><tr><th>Bereich</th><th>Gewicht</th><th>Einträge</th><th>Wert</th></tr>';
+  for (const a of st().areas) h += `<tr><td>${esc(a.name)} <span class="mut">${esc(a.ref || '')}</span></td><td>${a.weight}</td><td>${r.areas[a.id].n}</td><td>${gHtml(r.areas[a.id].avg)}</td></tr>`;
+  h += `<tr><td>Zuverlässigkeit <span class="mut">(${r.mt} fehlende Sachen${r.zc.length ? ', ' + r.zc.length + ' Kontrollnoten' : ''})</span></td><td>${st().w.zuverl}</td><td>${r.mt}</td><td>${gHtml(r.zuverl)}</td></tr>`;
+  h += `<tr><td>Tests / Exit-Tickets</td><td>${st().w.test}</td><td>${r.tc.length}</td><td>${gHtml(r.test)}</td></tr>`;
+  h += `<tr><td>Sonstige Noten</td><td>${st().w.somi}</td><td>${r.oc.length}</td><td>${gHtml(r.other)}</td></tr>`;
+  h += `<tr><td><b>Sonstige Mitarbeit</b></td><td></td><td></td><td>${gHtml(r.somi)}</td></tr>`;
+  h += `<tr><td><b>${K5 ? 'Klassenarbeiten' : 'Klausuren'}</b></td><td></td><td>${r.sc.length}</td><td>${gHtml(r.schrift)}</td></tr>`;
+  h += `<tr><td><b>Gesamt</b> <span class="mut">(${st().w.schriftlich} % schriftlich, ${100 - st().w.schriftlich} % SoMi)</span></td><td></td><td></td><td>${gHtml(r.total)}</td></tr></table></div>`;
+  h += `<p>Tendenz: ${trendHtml(r.trend)}${r.slope != null ? ` <span class="mut">(${(K5 ? -r.slope : r.slope) > 0 ? '+' : ''}${(K5 ? -r.slope : r.slope).toFixed(2).replace('.', ',')} ${K5 ? 'Notenstufen' : 'Punkte'} pro Monat, positiv = besser)</span>` : ' <span class="mut">(zu wenige Daten über mind. 2 Wochen)</span>'}</p>`;
+  h += `<p>Vorschlag SoMi: <b>${r.sugSomi != null ? r.sugSomi : '–'}</b> · Vorschlag Gesamt: <b>${r.sug != null ? r.sug : '–'}</b> <span class="mut">${K5 ? 'Liegt der Schnitt zwischen x,4 und x,6, entscheidet die Tendenz.' : 'Liegt der Schnitt zwischen x,3 und x,7, entscheidet die Tendenz.'}</span></p>`;
+  h += `<div class="row"><label>Festgelegte Note (überschreibt Vorschlag): <input class="inp-sm" value="${esc(r.final == null ? '' : r.final)}" data-act="final" data-k="${key}"></label></div>`;
+  h += spark(r.series) + '</div>';
+  // Zielabgleich
+  const targets = K5 ? [1, 2, 3] : [15, 13, 10];
+  const thr = K5 ? ui.target + 0.49 : ui.target - 0.5;
+  h += `<div class="card"><h2>Was fehlt bis zur Zielnote?</h2><div class="row">${targets.map(t => `<button class="sm ${ui.target === t ? 'pri' : ''}" data-act="target" data-v="${t}">${K5 ? 'Note ' + t : t + ' Punkte'}</button>`).join('')}</div>`;
+  h += `<p class="mut">Für ${K5 ? 'die Note ' + ui.target : ui.target + ' Punkte'} muss die sonstige Mitarbeit rechnerisch ${K5 ? 'bei höchstens ' + dec(thr) : 'bei mindestens ' + dec(thr)} liegen. Aktuell: ${r.somi != null ? dec(r.somi) : '–'}.</p><ul>`;
+  const rows = [];
+  for (const a of st().areas) { const v = r.areas[a.id].avg; if (v != null && (K5 ? v > thr : v < thr)) rows.push(`<li>${esc(a.name)}: ${dec(v)} statt ${K5 ? '≤' : '≥'} ${dec(thr)}${K5 ? '' : ` (das heißt: überwiegend ${esc(levelNeeded(thr))})`}</li>`); }
+  if (r.zuverl != null && (K5 ? r.zuverl > thr : r.zuverl < thr)) rows.push(`<li>Zuverlässigkeit: ${r.mt} fehlende Sachen ergeben ${dec(r.zuverl)}</li>`);
+  if (r.test != null && (K5 ? r.test > thr : r.test < thr)) rows.push(`<li>Tests / Exit-Tickets: ${dec(r.test)}</li>`);
+  h += rows.length ? rows.join('') : '<li>Kein Bereich liegt unter der Zielmarke.</li>';
+  h += '</ul></div>';
+  // Text
+  const txt = S.texts[key] != null ? S.texts[key] : genText(cl.id, s.id);
+  h += `<div class="card"><h2>Rückmeldetext</h2><p class="mut">Erzeugt nur aus deinen Einträgen. Du kannst ihn frei bearbeiten, Änderungen werden gespeichert.</p><textarea style="min-height:260px" data-act="text" data-k="${key}">${esc(txt)}</textarea><div class="row" style="margin-top:8px"><button class="sm" data-act="regen" data-k="${key}">Neu erzeugen</button><button class="sm" data-act="copyText">Kopieren</button><button class="sm" data-act="printOne">Drucken</button><label class="mut"><input type="checkbox" data-act="gradeInText" ${st().showGradeInText ? 'checked' : ''}> Note in den Text aufnehmen</label></div></div>`;
+  // Einträge
+  const E = S.entries.filter(e => e.c === cl.id && e.s === s.id).sort((a, b) => a.d < b.d ? 1 : -1);
+  const days = [...new Set(E.map(e => e.d))];
+  h += '<div class="card"><h2>Alle Einträge</h2>';
+  if (!days.length) h += '<p class="mut">Noch keine Einträge.</p>';
+  else {
+    h += '<div class="tw"><table><tr><th>Datum</th><th>Einträge</th><th></th></tr>';
+    for (const d of days) {
+      const de = E.filter(e => e.d === d);
+      const parts = de.map(e => {
+        if (e.k === 'abs') return 'abwesend';
+        if (e.k === 'note') return '„' + esc(e.v) + '“';
+        if (e.k.startsWith('m:')) { const m = st().maengel.find(x => 'm:' + x.id === e.k); return `<span class="b m">${esc(m ? m.name : e.k)}</span>`; }
+        const a = st().areas.find(x => 'a:' + x.id === e.k); return `<span class="b">${esc(a ? a.short : e.k)} ${esc((lvlOf(e.v) || {}).label || e.v)}</span>`;
+      });
+      h += `<tr><td>${fmtD(d)}${inP(d) ? '' : ' <span class="mut">(außerhalb)</span>'}</td><td>${parts.join(' ')}</td><td><button class="sm" data-act="editDay" data-v="${d}">bearbeiten</button></td></tr>`;
+    }
+    h += '</table></div>';
+  }
+  const cols = S.cols.filter(k => k.c === cl.id && colGrade(k, s.id) != null).sort((a, b) => a.d < b.d ? 1 : -1);
+  if (cols.length) h += '<h3>Leistungen</h3><table>' + cols.map(k => `<tr><td>${fmtD(k.d)}</td><td>${esc(colType(k).name)} ${esc(k.title)}</td><td>${gHtml(colGrade(k, s.id))}</td></tr>`).join('') + '</table>';
+  return h + '</div>';
+}
+function levelNeeded(thr) { const L = st().levels.filter(l => l.v >= thr - 1).sort((a, b) => a.v - b.v); return L.length ? L.map(l => l.label).join(' und ') : '–'; }
+
+function vClasses() {
+  let h = '<div class="card"><h2>Neue Lerngruppe</h2><div class="row"><input id="newClass" placeholder="z. B. 5e M"><button class="pri" data-act="addClass">Anlegen</button></div></div>';
+  for (const c of S.classes) {
+    h += `<div class="card"><div class="row"><input value="${esc(c.name)}" data-act="renameClass" data-c="${c.id}"><span class="mut">${c.students.length} Schüler:innen</span><span class="sp"></span><button class="sm danger" data-act="delClass" data-c="${c.id}">Lerngruppe löschen</button></div>
+    <h3>Namen hinzufügen</h3><p class="mut">Ein Name pro Zeile. Du kannst eine Liste aus einer Tabelle hineinkopieren. Die Reihenfolge der Kacheln entspricht der Liste, z. B. nach Sitzplan.</p><textarea id="names_${c.id}" placeholder="Anna M.&#10;Ben K."></textarea><div class="row" style="margin-top:6px"><button class="sm pri" data-act="addNames" data-c="${c.id}">Hinzufügen</button><button class="sm" data-act="sortNames" data-c="${c.id}">Alphabetisch sortieren</button></div>
+    <table style="margin-top:10px">${c.students.map((s, i) => `<tr><td style="width:40px" class="mut">${i + 1}</td><td><input value="${esc(s.name)}" data-act="renameStud" data-c="${c.id}" data-s="${s.id}" style="width:100%"></td><td style="width:170px;white-space:nowrap"><button class="sm" data-act="moveStud" data-c="${c.id}" data-s="${s.id}" data-v="-1">↑</button><button class="sm" data-act="moveStud" data-c="${c.id}" data-s="${s.id}" data-v="1">↓</button><button class="sm danger" data-act="delStud" data-c="${c.id}" data-s="${s.id}">✕</button></td></tr>`).join('')}</table></div>`;
+  }
+  return h;
+}
+
+function vPlan() {
+  const T = st().times;
+  let h = `<div class="card"><h2>Stundenplan</h2><p class="mut">Tippe auf ein Feld und wähle die Lerngruppe. Doppelstunden: beide Felder belegen. Die Zeiten links kannst du ändern.</p>
+  <div class="row" style="margin-bottom:10px"><label><input type="checkbox" data-act="abOn" ${st().ab.on ? 'checked' : ''}> A/B-Wochen</label>${st().ab.on ? `<span class="mut">Diese Woche ist ${abWeek(today()) || '?'}-Woche.</span><button class="sm" data-act="abSet" data-v="A">Diese Woche ist A</button><button class="sm" data-act="abSet" data-v="B">Diese Woche ist B</button>` : ''}</div>
+  <div class="tw"><table class="tt"><tr><th>Std.</th>${[1, 2, 3, 4, 5].map(d => `<th>${WDL[d]}</th>`).join('')}</tr>`;
+  T.forEach((t, i) => {
+    const p = i + 1;
+    h += `<tr><td class="pc"><b>${p}.</b><br><input type="time" value="${t.s}" data-act="time" data-i="${i}" data-f="s" style="min-height:30px;padding:2px;width:88px"><br><input type="time" value="${t.e}" data-act="time" data-i="${i}" data-f="e" style="min-height:30px;padding:2px;width:88px"></td>`;
+    for (const d of [1, 2, 3, 4, 5]) {
+      const E = S.tt.filter(x => x.day === d && x.p === p && cls(x.c));
+      h += `<td class="cell" data-act="ttCell" data-d="${d}" data-p="${p}">${E.map(x => `<div class="cn">${esc(cls(x.c).name)}${x.wk !== 'all' ? ' <span class="mut">(' + x.wk + ')</span>' : ''}</div>`).join('')}</td>`;
+    }
+    h += '</tr>';
+  });
+  h += `</table></div><div class="row" style="margin-top:8px"><button class="sm" data-act="addPeriod">+ Stunde</button><button class="sm" data-act="remPeriod">− letzte Stunde</button></div></div>`;
+  return h;
+}
+function ttModal(d, p) {
+  const ab = st().ab.on;
+  const cur = wk => (S.tt.find(x => x.day === d && x.p === p && x.wk === wk) || {}).c || '';
+  const sel = wk => `<select id="tt_${wk}"><option value="">– frei –</option>${S.classes.map(c => `<option value="${c.id}" ${cur(wk) === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>`;
+  const h = `<div class="ov" data-act="ovCloseOnly"><div class="sheet" data-stop="1"><div class="hd"><h2>${WDL[d]}, ${p}. Stunde</h2><button class="sm" data-act="closeOnly">Abbrechen</button></div>
+  ${S.classes.length ? '' : '<p class="mut">Lege zuerst unter „Klassen“ eine Lerngruppe an.</p>'}
+  <div class="kv" style="align-items:center"><label>Jede Woche</label>${sel('all')}${ab ? `<label>nur A-Woche</label>${sel('A')}<label>nur B-Woche</label>${sel('B')}` : ''}</div>
+  <div class="row" style="margin-top:12px"><button class="pri" data-act="ttSave" data-d="${d}" data-p="${p}">Übernehmen</button></div></div></div>`;
+  document.getElementById('modal').innerHTML = h;
+}
+
+function vSet() {
+  const s = st();
+  let h = backupBanner();
+  h += `<div class="card"><h2>Daten sichern und laden</h2>
+  <p class="mut">Alle Daten liegen zunächst nur im Browser dieses Geräts. Sichere sie regelmäßig als Datei in deiner Schulcloud. Auf einem anderen Gerät lädst du diese Datei mit „Sicherung laden“.</p>
+  <div class="row"><button class="pri" data-act="export">Sicherungsdatei erstellen</button><button data-act="import">Sicherung laden</button>${window.showSaveFilePicker ? '<button data-act="linkFile">Mit Datei verbinden (Auto-Speichern)</button>' : ''}</div>
+  <p class="mut">${window.showSaveFilePicker ? 'Auto-Speichern: Du wählst einmal pro Sitzung eine Datei, z. B. im Sync-Ordner der Schulcloud. Danach wird jede Änderung dort gespeichert.' : 'Auf iPad und iPhone öffnet sich beim Sichern das Teilen-Menü. Wähle „In Dateien sichern“ und dort den Ordner deiner Schulcloud.'}</p>
+  <label><input type="checkbox" data-act="encrypt" ${s.encrypt ? 'checked' : ''}> Sicherungsdatei mit Passwort verschlüsseln (AES-256). Ohne Passwort ist die Datei nicht mehr lesbar.</label></div>`;
+  h += `<div class="card"><h2>Zeitraum der Berechnung</h2><div class="row"><label>von <input type="date" value="${s.periodStart}" data-act="setP" data-f="periodStart"></label><label>bis <input type="date" value="${s.periodEnd}" data-act="setP" data-f="periodEnd"></label><span class="mut">leer = alles. Für das 2. Halbjahr einfach den Beginn eintragen.</span></div></div>`;
+  h += `<div class="card"><h2>Gewichtung</h2><div class="kv" style="align-items:center">
+  <label>${K5 ? 'Klassenarbeiten' : 'Klausuren'} am Gesamt (%)</label><input class="inp-sm" type="number" value="${s.w.schriftlich}" data-act="setW" data-f="schriftlich">
+  </div><h3>Innerhalb der sonstigen Mitarbeit (Gewichtspunkte, werden auf 100 % umgerechnet)</h3><div class="tw"><table><tr><th>Bereich</th><th>Kürzel</th><th>Bogen-Nr.</th><th>Gewicht</th><th></th></tr>`;
+  s.areas.forEach((a, i) => { h += `<tr><td><input value="${esc(a.name)}" data-act="areaF" data-i="${i}" data-f="name"></td><td><input class="inp-sm" value="${esc(a.short)}" data-act="areaF" data-i="${i}" data-f="short"></td><td><input class="inp-sm" value="${esc(a.ref || '')}" data-act="areaF" data-i="${i}" data-f="ref"></td><td><input class="inp-sm" type="number" value="${a.weight}" data-act="areaF" data-i="${i}" data-f="weight"></td><td><button class="sm danger" data-act="delArea" data-i="${i}">✕</button></td></tr>`; });
+  h += `<tr><td>Zuverlässigkeit (fehlende Sachen + Kontrollnoten)</td><td></td><td></td><td><input class="inp-sm" type="number" value="${s.w.zuverl}" data-act="setW" data-f="zuverl"></td><td></td></tr>
+  <tr><td>Tests / Exit-Tickets</td><td></td><td></td><td><input class="inp-sm" type="number" value="${s.w.test}" data-act="setW" data-f="test"></td><td></td></tr>
+  <tr><td>Sonstige Noten (Referat, Einzelnote …)</td><td></td><td></td><td><input class="inp-sm" type="number" value="${s.w.somi}" data-act="setW" data-f="somi"></td><td></td></tr></table></div>
+  <button class="sm" data-act="addArea">+ Bewertungsbereich</button><p class="mut">Bereiche ohne Einträge fallen aus der Rechnung, die übrigen Gewichte werden hochgerechnet.</p></div>`;
+  h += `<div class="card"><h2>Fehlende Sachen (Schnellerfassung)</h2><div class="tw"><table><tr><th>Bezeichnung</th><th>Kürzel</th><th>Bogen-Nr.</th><th></th></tr>`;
+  s.maengel.forEach((m, i) => { h += `<tr><td><input value="${esc(m.name)}" data-act="mF" data-i="${i}" data-f="name"></td><td><input class="inp-sm" value="${esc(m.short)}" data-act="mF" data-i="${i}" data-f="short"></td><td><input class="inp-sm" value="${esc(m.ref || '')}" data-act="mF" data-i="${i}" data-f="ref"></td><td><button class="sm danger" data-act="delM" data-i="${i}">✕</button></td></tr>`; });
+  h += `</table></div><button class="sm" data-act="addM">+ Eintrag</button>
+  <p>Abzug pro fehlender Sache: <input class="inp-sm" type="number" step="0.05" value="${s.penalty}" data-act="setPen"> ${K5 ? 'Notenstufen' : 'Punkte'} <span class="mut">(Start bei ${BEST}; Beispiel: 4 fehlende Sachen ergeben ${dec(worsen(BEST, 4 * s.penalty))})</span></p></div>`;
+  h += `<div class="card"><h2>Leistungsarten</h2><p class="mut">Das sind die Bereiche, die du unter „Leistungen“ neu anlegen kannst.</p><div class="tw"><table><tr><th>Bezeichnung</th><th>zählt zu</th><th></th></tr>`;
+  s.colTypes.forEach((t, i) => { h += `<tr><td><input value="${esc(t.name)}" data-act="ctF" data-i="${i}" data-f="name"></td><td><select data-act="ctF" data-i="${i}" data-f="group">${Object.keys(GROUPS).map(g => `<option value="${g}" ${t.group === g ? 'selected' : ''}>${GROUPS[g]}</option>`).join('')}</select></td><td><button class="sm danger" data-act="delCt" data-i="${i}">✕</button></td></tr>`; });
+  h += `</table></div><button class="sm" data-act="addCt">+ Leistungsart</button></div>`;
+  h += `<div class="card"><h2>Bewertungsstufen pro Stunde</h2><div class="tw"><table><tr><th>Anzeige</th><th>Wert (${K5 ? 'Note' : 'Punkte'})</th><th>Bedeutung</th><th></th></tr>`;
+  s.levels.forEach((l, i) => { h += `<tr><td><input class="inp-sm" value="${esc(l.label)}" data-act="lvF" data-i="${i}" data-f="label"></td><td><input class="inp-sm" type="number" step="0.1" value="${l.v}" data-act="lvF" data-i="${i}" data-f="v"></td><td><input value="${esc(l.desc || '')}" data-act="lvF" data-i="${i}" data-f="desc" style="width:100%"></td><td><button class="sm danger" data-act="delLv" data-i="${i}">✕</button></td></tr>`; });
+  h += `</table></div><button class="sm" data-act="addLv">+ Stufe</button></div>`;
+  h += `<div class="card"><h2>Umrechnung Punkte → ${K5 ? 'Note' : 'Notenpunkte'}</h2><p class="mut">Gilt für Tests, Exit-Tickets und Arbeiten mit „Punkte von Max.“. Format: Prozent:${K5 ? 'Note' : 'Punkte'}, durch Komma getrennt. Innerhalb einer Stufe wird stufenlos gerechnet.</p><input style="width:100%" value="${esc(s.thresholds.map(t => t[0] + ':' + t[1]).join(', '))}" data-act="thr"></div>`;
+  h += `<div class="card"><h2>Alles zurücksetzen</h2><div class="row"><button class="sm" data-act="resetSettings">Einstellungen auf Standard</button><button class="sm danger" data-act="wipe">Alle Daten auf diesem Gerät löschen</button></div></div>`;
+  return h;
+}
+function vProf() { return '<div class="card">' + CFG.profile + '</div>'; }
+
+/* ---------- Sichern / Laden ---------- */
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function keyFrom(pw, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+}
+async function encryptStr(txt, pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const k = await keyFrom(pw, salt);
+  const ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, k, new TextEncoder().encode(txt));
+  return JSON.stringify({app: 'somi', mode: CFG.mode, enc: 1, salt: b64(salt), iv: b64(iv), data: b64(ct)});
+}
+async function decryptObj(o, pw) {
+  const k = await keyFrom(pw, unb64(o.salt));
+  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(o.iv)}, k, unb64(o.data));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function payload(pw) {
+  const txt = JSON.stringify({app: 'somi', mode: CFG.mode, exported: new Date().toISOString(), data: S});
+  return pw ? encryptStr(txt, pw) : txt;
+}
+function askPw(confirmIt) {
+  const p = prompt('Passwort für die Sicherungsdatei:'); if (!p) return null;
+  if (confirmIt && prompt('Passwort wiederholen:') !== p) { alert('Die Passwörter stimmen nicht überein.'); return null; }
+  return p;
+}
+async function doExport() {
+  try {
+    let pw = null; if (st().encrypt) { pw = askPw(true); if (!pw) return; }
+    const txt = await payload(pw);
+    const name = `SoMi_${CFG.short}_${today()}.json`;
+    const file = new File([txt], name, {type: 'application/json'});
+    if (navigator.canShare && navigator.canShare({files: [file]}) && /iPad|iPhone|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) {
+      await navigator.share({files: [file], title: name});
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }
+    S.lastExport = Date.now(); save(); render(); toast('Sicherung erstellt: ' + name);
+  } catch (e) { if (e.name !== 'AbortError') alert('Sichern fehlgeschlagen: ' + e.message); }
+}
+async function linkFile() {
+  try {
+    fileHandle = await window.showSaveFilePicker({suggestedName: `SoMi_${CFG.short}.json`, types: [{description: 'SoMi-Daten', accept: {'application/json': ['.json']}}]});
+    filePw = st().encrypt ? askPw(true) : null;
+    if (st().encrypt && !filePw) { fileHandle = null; return; }
+    await writeHandle(); toast('Auto-Speichern aktiv');
+  } catch (e) { if (e.name !== 'AbortError') alert(e.message); }
+  render();
+}
+async function writeHandle() {
+  if (!fileHandle) return;
+  try { const w = await fileHandle.createWritable(); await w.write(await payload(filePw)); await w.close(); S.lastExport = Date.now(); localStorage.setItem(KEY, JSON.stringify(S)); saveState(); }
+  catch (e) { toast('Auto-Speichern fehlgeschlagen: ' + e.message); fileHandle = null; saveState(); }
+}
+async function doImport(file) {
+  try {
+    let o = JSON.parse(await file.text());
+    if (o.enc) { const pw = prompt('Diese Datei ist verschlüsselt. Passwort:'); if (!pw) return; try { o = await decryptObj(o, pw); } catch (e) { alert('Falsches Passwort oder beschädigte Datei.'); return; } }
+    if (o.app !== 'somi' || !o.data) { alert('Das ist keine Sicherungsdatei dieses Tools.'); return; }
+    if (o.mode !== CFG.mode) { alert('Diese Sicherung gehört zum anderen Tool (' + (o.mode === 'k5' ? 'Klasse 5' : 'Q2') + ').'); return; }
+    if (!confirm('Sicherung vom ' + new Date(o.exported).toLocaleString('de-DE') + ' laden? Die Daten auf diesem Gerät werden dadurch ersetzt.')) return;
+    S = migrate(o.data); S.lastExport = Date.now(); save(); ui.classId = null; render(); toast('Sicherung geladen');
+  } catch (e) { alert('Laden fehlgeschlagen: ' + e.message); }
+}
+
+/* ---------- Drucken / CSV ---------- */
+function printTexts(list) {
+  const cl = cls(ui.classId);
+  document.getElementById('print').innerHTML = list.map(s => { const k = cl.id + '|' + s.id; const t = S.texts[k] != null ? S.texts[k] : genText(cl.id, s.id); return `<div class="pg"><h2>${esc(CFG.printHead)} · ${esc(cl.name)}</h2><p>${esc(s.name)} · ${new Date().toLocaleDateString('de-DE')}</p><div style="white-space:pre-wrap">${esc(t)}</div></div>`; }).join('');
+  window.print();
+}
+function csv() {
+  const cl = cls(ui.classId); if (!cl) return;
+  const n = x => x == null ? '' : x.toFixed(2).replace('.', ',');
+  const head = ['Name'].concat(st().areas.map(a => a.name), ['fehlende Sachen', 'Zuverlässigkeit', 'Tests', 'Sonstige Noten', 'SoMi', K5 ? 'Klassenarbeiten' : 'Klausuren', 'Gesamt', 'Tendenz', 'Vorschlag', 'Festgelegt']);
+  const rows = cl.students.map(s => { const r = calc(cl.id, s.id); return [s.name].concat(st().areas.map(a => n(r.areas[a.id].avg)), [r.mt, n(r.zuverl), n(r.test), n(r.other), n(r.somi), n(r.schrift), n(r.total), r.trend > 0 ? 'steigend' : r.trend < 0 ? 'fallend' : 'gleich', r.sug == null ? '' : r.sug, r.final || '']); });
+  const txt = '\ufeff' + [head].concat(rows).map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/csv'})); a.download = `SoMi_${cl.name.replace(/\W+/g, '_')}_${today()}.csv`; a.click();
+}
+
+/* ---------- Ereignisse ---------- */
+function shiftDate(d, n) { const t = dt(d); t.setDate(t.getDate() + n); return iso(t); }
+document.addEventListener('click', async ev => {
+  const el = ev.target.closest('[data-act]');
+  if (!el) return;
+  if (el.tagName === 'SELECT' || (el.tagName === 'INPUT' && el.type !== 'checkbox' && el.type !== 'button') || el.tagName === 'TEXTAREA') return;
+  if ((el.dataset.act === 'ovClose' || el.dataset.act === 'ovCloseOnly') && ev.target.closest('[data-stop]')) return;
+  const a = el.dataset.act, v = el.dataset.v;
+  const cl = cls(ui.classId);
+  switch (a) {
+    case 'tab': ui.view = v; if (v === 'home') ui.homeDate = ui.homeDate || today(); render(); window.scrollTo(0, 0); break;
+    case 'homeDay': ui.homeDate = shiftDate(ui.homeDate, +v); render(); break;
+    case 'homeToday': ui.homeDate = today(); render(); break;
+    case 'openLesson': ui.classId = el.dataset.c; ui.date = el.dataset.d; ui.view = 'lesson'; ui.quick = null; render(); window.scrollTo(0, 0); break;
+    case 'day': ui.date = shiftDate(ui.date, +v); render(); break;
+    case 'quick': ui.quick = v || null; render(); break;
+    case 'tile': {
+      const sid = el.dataset.s;
+      if (ui.quick) { toggleE(cl.id, sid, ui.date, ui.quick); const t = document.getElementById('t_' + sid); t.outerHTML = tile(cl, cl.students.find(x => x.id === sid)); document.getElementById('t_' + sid).classList.add('flash'); }
+      else openSheet(sid);
+      break;
+    }
+    case 'ovClose': case 'close': closeModal(); break;
+    case 'ovCloseOnly': case 'closeOnly': document.getElementById('modal').innerHTML = ''; break;
+    case 'sNav': { const i = cl.students.findIndex(x => x.id === ui.sid) + (+v); if (i >= 0 && i < cl.students.length) { ui.sid = cl.students[i].id; renderSheet(); } break; }
+    case 'sTog': toggleE(cl.id, ui.sid, ui.date, el.dataset.k); renderSheet(); break;
+    case 'sLvl': { const e = getE(cl.id, ui.sid, ui.date, el.dataset.k); setE(cl.id, ui.sid, ui.date, el.dataset.k, e && e.v === +v ? null : +v); renderSheet(); break; }
+    case 'newCol': newColModal(); break;
+    case 'createCol': {
+      const type = document.getElementById('nc_type').value, d = document.getElementById('nc_date').value || today();
+      const fmt = document.getElementById('nc_fmt').value, max = parseFloat(document.getElementById('nc_max').value) || null;
+      if (fmt === 'raw' && !max) { alert('Bitte Maximalpunkte angeben.'); return; }
+      const k = {id: uid(), c: cl.id, type, d, title: document.getElementById('nc_title').value.trim(), fmt, max, vals: {}};
+      S.cols.push(k); save(); ui.colId = k.id; ui.view = 'col'; document.getElementById('modal').innerHTML = ''; render(); break;
+    }
+    case 'openCol': ui.colId = v; ui.view = 'col'; render(); window.scrollTo(0, 0); break;
+    case 'delCol': if (confirm('Diese Leistung mit allen Werten löschen?')) { S.cols = S.cols.filter(k => k.id !== ui.colId); save(); ui.view = 'cols'; render(); } break;
+    case 'openStud': ui.sid = v; ui.view = 'stud'; render(); window.scrollTo(0, 0); break;
+    case 'studNav': { const i = cl.students.findIndex(x => x.id === ui.sid) + (+v); if (cl.students[i]) { ui.sid = cl.students[i].id; render(); } break; }
+    case 'target': ui.target = +v; render(); break;
+    case 'regen': delete S.texts[el.dataset.k]; save(); render(); break;
+    case 'copyText': { const t = document.querySelector('textarea[data-act="text"]'); try { await navigator.clipboard.writeText(t.value); toast('Kopiert'); } catch (e) { t.select(); document.execCommand('copy'); toast('Kopiert'); } break; }
+    case 'printOne': printTexts(cl.students.filter(x => x.id === ui.sid)); break;
+    case 'printAll': printTexts(cl.students); break;
+    case 'csv': csv(); break;
+    case 'gradeInText': st().showGradeInText = el.checked; save(); render(); break;
+    case 'editDay': ui.date = v; ui.view = 'lesson'; render(); openSheet(ui.sid); break;
+    case 'addClass': { const n = document.getElementById('newClass').value.trim(); if (!n) return; const c = {id: uid(), name: n, students: []}; S.classes.push(c); ui.classId = c.id; save(); render(); break; }
+    case 'delClass': if (confirm('Lerngruppe mit allen Einträgen löschen? Das lässt sich nicht rückgängig machen.')) { const c = el.dataset.c; S.classes = S.classes.filter(x => x.id !== c); S.entries = S.entries.filter(e => e.c !== c); S.cols = S.cols.filter(k => k.c !== c); S.tt = S.tt.filter(t => t.c !== c); save(); render(); } break;
+    case 'addNames': { const c = cls(el.dataset.c), ta = document.getElementById('names_' + c.id); ta.value.split(/\r?\n/).map(x => x.replace(/\t/g, ' ').trim()).filter(Boolean).forEach(n => c.students.push({id: uid(), name: n})); save(); render(); break; }
+    case 'sortNames': { const c = cls(el.dataset.c); c.students.sort((x, y) => x.name.localeCompare(y.name, 'de')); save(); render(); break; }
+    case 'moveStud': { const c = cls(el.dataset.c), i = c.students.findIndex(x => x.id === el.dataset.s), j = i + (+v); if (j >= 0 && j < c.students.length) { [c.students[i], c.students[j]] = [c.students[j], c.students[i]]; save(); render(); } break; }
+    case 'delStud': { const c = cls(el.dataset.c), s = c.students.find(x => x.id === el.dataset.s); if (confirm(s.name + ' und alle Einträge löschen?')) { c.students = c.students.filter(x => x !== s); S.entries = S.entries.filter(e => !(e.c === c.id && e.s === s.id)); save(); render(); } break; }
+    case 'ttCell': ttModal(+el.dataset.d, +el.dataset.p); break;
+    case 'ttSave': {
+      const d = +el.dataset.d, p = +el.dataset.p;
+      S.tt = S.tt.filter(x => !(x.day === d && x.p === p));
+      for (const wk of ['all', 'A', 'B']) { const s = document.getElementById('tt_' + wk); if (s && s.value) S.tt.push({day: d, p, c: s.value, wk}); }
+      save(); document.getElementById('modal').innerHTML = ''; render(); break;
+    }
+    case 'abOn': st().ab.on = el.checked; if (el.checked && !st().ab.ref) st().ab.ref = today(); save(); render(); break;
+    case 'abSet': { const t = dt(today()); if (v === 'B') t.setDate(t.getDate() - 7); st().ab.ref = iso(t); save(); render(); break; }
+    case 'addPeriod': { const T = st().times, l = T[T.length - 1] || {e: '08:00'}; const s = toMin(l.e) + 5, f = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); T.push({s: f(s), e: f(s + 45)}); save(); render(); break; }
+    case 'remPeriod': { const T = st().times; if (T.length > 1) { const p = T.length; T.pop(); S.tt = S.tt.filter(x => x.p !== p); save(); render(); } break; }
+    case 'export': doExport(); break;
+    case 'import': document.getElementById('fileIn').click(); break;
+    case 'linkFile': linkFile(); break;
+    case 'encrypt': st().encrypt = el.checked; save(); break;
+    case 'addArea': st().areas.push({id: uid(), name: 'Neuer Bereich', short: 'Neu', ref: '', weight: 10}); save(); render(); break;
+    case 'delArea': if (confirm('Bereich löschen? Bereits erfasste Bewertungen bleiben gespeichert, zählen aber nicht mehr.')) { st().areas.splice(+el.dataset.i, 1); save(); render(); } break;
+    case 'addM': st().maengel.push({id: uid(), name: 'ohne …', short: '?', ref: ''}); save(); render(); break;
+    case 'delM': if (confirm('Eintrag löschen?')) { st().maengel.splice(+el.dataset.i, 1); save(); render(); } break;
+    case 'addCt': st().colTypes.push({id: uid(), name: 'Neue Leistungsart', group: 'somi'}); save(); render(); break;
+    case 'delCt': st().colTypes.splice(+el.dataset.i, 1); save(); render(); break;
+    case 'addLv': st().levels.push({label: '?', v: K5 ? 3 : 8, desc: ''}); save(); render(); break;
+    case 'delLv': st().levels.splice(+el.dataset.i, 1); save(); render(); break;
+    case 'resetSettings': if (confirm('Bereiche, Gewichte, Stufen und Leistungsarten auf Standard zurücksetzen? Stundenplanzeiten und Zeitraum bleiben.')) { const d = defaults().settings; Object.assign(st(), {areas: d.areas, maengel: d.maengel, colTypes: d.colTypes, levels: d.levels, w: d.w, penalty: d.penalty, thresholds: d.thresholds}); save(); render(); } break;
+    case 'wipe': if (confirm('Wirklich ALLE Daten auf diesem Gerät löschen?') && confirm('Hast du eine Sicherungsdatei? Endgültig löschen?')) { localStorage.removeItem(KEY); S = defaults(); save(); render(); } break;
+  }
+});
+document.addEventListener('change', ev => {
+  const el = ev.target, a = el.dataset.act; if (!a) return;
+  const i = +el.dataset.i, f = el.dataset.f;
+  switch (a) {
+    case 'pickClass': ui.classId = el.value; render(); break;
+    case 'homeDate': if (el.value) { ui.homeDate = el.value; render(); } break;
+    case 'date': if (el.value) { ui.date = el.value; render(); } break;
+    case 'colField': { const k = S.cols.find(x => x.id === ui.colId); k[f] = f === 'max' ? (parseFloat(el.value) || null) : el.value; save(); render(); break; }
+    case 'final': S.finals[el.dataset.k] = el.value.trim(); if (!S.finals[el.dataset.k]) delete S.finals[el.dataset.k]; save(); break;
+    case 'renameClass': cls(el.dataset.c).name = el.value.trim() || 'ohne Namen'; save(); break;
+    case 'renameStud': cls(el.dataset.c).students.find(x => x.id === el.dataset.s).name = el.value.trim(); save(); break;
+    case 'time': st().times[i][f] = el.value; save(); break;
+    case 'setP': st()[f] = el.value; save(); break;
+    case 'setW': st().w[f] = parseFloat(el.value) || 0; save(); break;
+    case 'areaF': st().areas[i][f] = f === 'weight' ? (parseFloat(el.value) || 0) : el.value; save(); break;
+    case 'mF': st().maengel[i][f] = el.value; save(); break;
+    case 'ctF': st().colTypes[i][f] = el.value; save(); break;
+    case 'lvF': st().levels[i][f] = f === 'v' ? parseFloat(el.value) : el.value; save(); break;
+    case 'setPen': st().penalty = parseFloat(el.value) || 0; save(); render(); break;
+    case 'thr': { const T = el.value.split(',').map(x => x.split(':').map(y => parseFloat(y.trim().replace(/,/g, '.')))).filter(x => x.length === 2 && !isNaN(x[0]) && !isNaN(x[1])); if (T.length) { st().thresholds = T; save(); toast('Umrechnung gespeichert'); } else alert('Format nicht erkannt.'); break; }
+  }
+});
+document.addEventListener('input', ev => {
+  const el = ev.target, a = el.dataset.act; if (!a) return;
+  if (a === 'colVal') { const k = S.cols.find(x => x.id === ui.colId); k.vals = k.vals || {}; const v = el.value.trim(); if (v === '') delete k.vals[el.dataset.s]; else k.vals[el.dataset.s] = v; save(); document.getElementById('cv_' + el.dataset.s).innerHTML = gHtml(colGrade(k, el.dataset.s)); }
+  if (a === 'sNote') setE(ui.classId, ui.sid, ui.date, 'note', el.value.trim() || null);
+  if (a === 'text') { S.texts[el.dataset.k] = el.value; save(); }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Enter' && ev.target.dataset.act === 'colVal') { ev.preventDefault(); const L = [...document.querySelectorAll('input[data-act="colVal"]')]; const n = L[L.indexOf(ev.target) + 1]; if (n) n.focus(); else ev.target.blur(); }
+  if (ev.key === 'Escape' && document.getElementById('modal').innerHTML) { if (ui.sid && ui.view === 'lesson') closeModal(); else document.getElementById('modal').innerHTML = ''; }
+});
+document.getElementById('fileIn').addEventListener('change', ev => { const f = ev.target.files[0]; if (f) doImport(f); ev.target.value = ''; });
+window.addEventListener('beforeunload', ev => { if (fileHandle) writeHandle(); });
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); } catch (e) { alert('Dieser Browser erlaubt kein Speichern. Öffne die Datei in Safari, Chrome oder Edge und nicht in einer Vorschau.'); }
+render();
+setInterval(() => { if (ui.view === 'home' && !document.getElementById('modal').innerHTML) render(); }, 60000);
+</script>
+</body>
+</html>
